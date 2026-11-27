@@ -76,6 +76,8 @@ jobs:
           key: global-radar-snapshot-${{ github.run_id }}
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Ensure llms.txt in Pages artifact
+        run: mkdir -p _site && cp llms.txt _site/llms.txt
       - name: Upload only the built site
         uses: actions/upload-pages-artifact@v4
         with:
