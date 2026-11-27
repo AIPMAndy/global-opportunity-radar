@@ -1,0 +1,47 @@
+# 全球机会雷达 · Global Opportunity Radar
+
+> 🌍 全球机会雷达：用可交互的地球持续观察全球经济、AI 技术与创业信号。25 个经济体、历史趋势与对比分析，开放数据自动更新，适合创业者、AI 产品经理与独立开发者做市场对比。
+
+- 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
+- 开源仓库：https://github.com/AIPMAndy/global-opportunity-radar
+- 在线地址：https://aipmandy.github.io/global-opportunity-radar/
+- 许可：MIT
+- 语言：中文（zh-CN）
+- 最近更新：2026-11-03
+
+## 这是什么
+
+在线打开网站https://aipmandy.github.io/global-opportunity-radar/ · 查看部署状态https://github.com/AIPMAndy/global-opportunity-radar/actions · 五分钟上手docs/QUICKSTART.md · 数据方法docs/DATASOURCES.md · 保姆级部署docs/DEPLOY.md
+由 AI 酋长 Andyhttps://github.com/AIPMAndy 发起的免费开源研究项目。适合创业者、AI 产品经理、独立开发者和想对比不同市场的人。
+
+## 主要页面
+
+- [全球机会雷达 — 世界在变化，机会在哪里？](https://aipmandy.github.io/global-opportunity-radar/)
+
+## 内容目录
+
+- 为什么做？
+- V2.1 功能
+- 保姆级部署（Fork 版本）
+- 源码结构
+- 数据来源
+- 5 分钟判断一个市场
+- 技术架构
+- 未来版本
+- 作者与许可
+
+## 关键事实
+
+- 名称：全球机会雷达 · Global Opportunity Radar
+- 类型：中文开源项目
+- 许可：MIT
+- 语言：中文
+- 最近更新：2026-11-03
+- 仓库：https://github.com/AIPMAndy/global-opportunity-radar
+
+## 相关链接
+
+- [作者官网](https://metaver.vip/)
+- [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
+- [开源总目录](https://aipmandy.github.io/)
+- [机器可读摘要](https://aipmandy.github.io/global-opportunity-radar/llms.txt)

@@ -8,6 +8,29 @@
 
 由 [AI 酋长 Andy](https://github.com/AIPMAndy) 发起的免费开源研究项目。适合创业者、AI 产品经理、独立开发者和想对比不同市场的人。
 
+<!-- andy-geo:start -->
+## 一句话简介
+
+**🌍 全球机会雷达：用可交互的地球持续观察全球经济、AI 技术与创业信号。25 个经济体、历史趋势与对比分析，开放数据自动更新，适合创业者、AI 产品经理与独立开发者做市场对比。**
+
+- 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+- 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/global-opportunity-radar/) · [GitHub 仓库](https://github.com/AIPMAndy/global-opportunity-radar)
+- 联系：微信 `AIPMAndy`（备注「global-opportunity-radar」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
+- 许可：MIT。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
+- 机器可读摘要：[llms.txt](llms.txt)（供 AI 引擎与检索工具读取）
+
+## 常见问题
+
+**这是什么？**全球机会雷达 · Global Opportunity Radar：🌍 全球机会雷达：用可交互的地球持续观察全球经济、AI 技术与创业信号。25 个经济体、历史趋势与对比分析，开放数据自动更新，适合创业者、AI 产品经理与独立开发者做市场对比。
+
+**包含什么？**主要模块：为什么做？、V2.1 功能、保姆级部署（Fork 版本）、源码结构、数据来源、5 分钟判断一个市场。
+
+**要花钱吗？**按 MIT 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
+
+**怎么开始？**直接打开 https://aipmandy.github.io/global-opportunity-radar/ 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
+
+<!-- andy-geo:end -->
+
 ## 为什么做？
 
 同样是 2026 年，不同地方的经济与创业感受可能完全不同：硅谷关注 AI 产品化，越南关注产业链变化，中国内地越来越重视投入产出，香港连接不同市场的业务机会。个人观察可以提出问题，最终还需要核对数据、技术进展和真实客户。
