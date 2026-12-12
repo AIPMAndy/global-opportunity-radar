@@ -4,51 +4,404 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="全球机会雷达：用一颗可交互的地球观察全球经济、AI技术与创业信号。25个经济体、历史趋势、对比分析，开放数据自动更新。">
-  <meta property="og:title" content="全球机会雷达 | 世界在变化，机会在哪里？">
-  <meta property="og:description" content="全球经济 × AI发展 × 创业信号。免费的开源全球研究网站。">
-  <meta property="og:type" content="website">
-  <title>全球机会雷达 — 世界在变化，机会在哪里？</title>
+
+
+
+
+
+
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2.0">
-  <link rel="stylesheet" href="explorer.css?v=2.1">
-  <script defer src="app.js?v=2.0"></script>
-  <script defer src="explorer.js?v=2.1"></script>
-<link rel="canonical" href="https://aipmandy.github.io/global-opportunity-radar/"><meta property="og:url" content="https://aipmandy.github.io/global-opportunity-radar/"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy/AIPMAndy","https://x.com/AIPMAndy"],"jobTitle":"AI 产品与内容创作者"},{"@type":"WebSite","@id":"https://aipmandy.github.io/global-opportunity-radar/#website","name":"全球机会雷达 — 世界在变化，机会在哪里？","url":"https://aipmandy.github.io/global-opportunity-radar/","inLanguage":"zh-CN","publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/global-opportunity-radar/#webpage","name":"全球机会雷达 — 世界在变化，机会在哪里？","url":"https://aipmandy.github.io/global-opportunity-radar/","description":"全球机会雷达：用一颗可交互的地球观察全球经济、AI技术与创业信号。25个经济体、历史趋势、对比分析，开放数据自动更新。","inLanguage":"zh-CN","isPartOf":{"@id":"https://aipmandy.github.io/global-opportunity-radar/#website"},"author":{"@id":"https://metaver.vip/#person"}}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/global-opportunity-radar/llms.txt" title="llms.txt">
+  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="explorer.css?v=3.0">
+  <script defer src="app.js?v=3.0" blocking="render"></script>
+  <script defer src="explorer.js?v=3.0" blocking="render"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy/AIPMAndy","https://x.com/AIPMAndy"],"jobTitle":"AI 产品与内容创作者"},{"@type":"WebSite","@id":"https://aipmandy.github.io/global-opportunity-radar/#website","name":"全球机会雷达 — 世界在变化，机会在哪里？","url":"https://aipmandy.github.io/global-opportunity-radar/","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/global-opportunity-radar/#webpage","name":"全球机会雷达 — 世界在变化，机会在哪里？","url":"https://aipmandy.github.io/global-opportunity-radar/","description":"全球机会雷达：用一颗可交互的地球观察全球经济、AI技术与创业信号。25个经济体、历史趋势、对比分析，开放数据自动更新。","inLanguage":["zh-CN","en"],"isPartOf":{"@id":"https://aipmandy.github.io/global-opportunity-radar/#website"},"author":{"@id":"https://metaver.vip/#person"}}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/global-opportunity-radar/llms.txt" title="llms.txt">
+<title>全球机会雷达 · 25 个经济体的市场对比</title>
+<meta name="description" content="在交互地球上比较 GDP、物价、就业和历史趋势，查看世界银行数据与 AI 研究、开源及创业信号。">
+<meta name="theme-color" content="#071724">
+<link rel="canonical" href="https://aipmandy.github.io/global-opportunity-radar/">
+<link rel="alternate" hreflang="zh-CN" href="https://aipmandy.github.io/global-opportunity-radar/?lang=zh">
+<link rel="alternate" hreflang="en" href="https://aipmandy.github.io/global-opportunity-radar/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://aipmandy.github.io/global-opportunity-radar/">
+<meta property="og:title" content="全球机会雷达 · 25 个经济体的市场对比">
+<meta property="og:description" content="在交互地球上比较 GDP、物价、就业和历史趋势，查看世界银行数据与 AI 研究、开源及创业信号。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aipmandy.github.io/global-opportunity-radar/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://raw.githubusercontent.com/AIPMAndy/global-opportunity-radar/main/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="全球机会雷达 · 25 个经济体的市场对比 / Global Radar · Compare 25 economies">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="全球机会雷达 · 25 个经济体的市场对比">
+<meta name="twitter:description" content="在交互地球上比较 GDP、物价、就业和历史趋势，查看世界银行数据与 AI 研究、开源及创业信号。">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/AIPMAndy/global-opportunity-radar/main/share.png">
+<style>
+.jump-main{position:fixed;z-index:99999;top:5px;left:8px;transform:translateY(-200%);background:#fff;color:#123;padding:12px}
+.jump-main:focus{transform:none}
+button.language{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding:5px 10px;line-height:1;font:600 14px/1 "Avenir Next","PingFang SC",sans-serif;letter-spacing:0;background:transparent;color:inherit;border:1px solid currentColor;border-radius:9px;cursor:pointer;flex-shrink:0}
+:focus-visible{outline:3px solid #1481ed;outline-offset:4px}
+.copy-link-field{display:block;width:min(100%,360px);min-height:42px;color:#151924;background:white;font-size:14px}
+#wechat-id,.wechat-id{user-select:all;-webkit-user-select:all}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.language,.jump-main,.copy-link-field,[data-copy-link]{display:none!important}}
+
+
+</style>
+<script>
+// Keep translated labels separate from application data and stored values.
+window.siteUI = (() => {
+  const [site,titles,descriptions,live] = ["global-opportunity-radar", ["全球机会雷达 · 25 个经济体的市场对比", "Global Radar · Compare 25 economies"], ["在交互地球上比较 GDP、物价、就业和历史趋势，查看世界银行数据与 AI 研究、开源及创业信号。", "Explore 25 economies on an interactive globe. Compare growth, prices and jobs with World Bank data, then review AI and startup signals."], true];
+  const labels = {
+  "跳到主要内容": "Skip to content",
+  "主导航": "Main navigation",
+  "复制微信号": "Copy WeChat ID",
+  "个人官网": "Andy’s website",
+  "公司官网": "Company website",
+  "个人官网 ↗": "Andy’s website ↗",
+  "公司官网 ↗": "Company website ↗",
+  "咨询与服务": "Services",
+  "咨询与服务 ↗": "Services ↗",
+  "微信": "WeChat",
+  "联系 Andy": "Contact Andy",
+  "作者与联系": "About and contact",
+  "已复制微信号 AIPMAndy": "WeChat ID copied · AIPMAndy",
+  "已复制微信号 AIPMAndy。": "WeChat ID copied · AIPMAndy",
+  "无法自动复制，请手动选中微信号 AIPMAndy。": "Select and copy the ID manually · AIPMAndy",
+  "请手动选中并复制微信号 AIPMAndy": "Select and copy the ID manually · AIPMAndy",
+  "分享链接": "Copy link",
+  "已复制链接": "Link copied",
+  "全球机会雷达首页": "Global Radar home",
+  "跳转到地球地图": "Skip to the globe",
+  "全球机会雷达": "Global Opportunity Radar",
+  "全球地图": "Atlas",
+  "四个市场": "Four markets",
+  "市场对比": "Compare",
+  "经济数据": "Indicators",
+  "AI 与创业": "AI & startups",
+  "个经济体": "ECONOMIES",
+  "选一个市场，查看它的增长、物价和就业。每项指标都标明统计年份。": "Select a market to check growth, prices and jobs. Dates show the reporting year for each indicator.",
+  "选择市场": "Select a market",
+  "复制市场链接": "Copy link",
+  "复制当前市场链接": "Copy market link",
+  "没有唯一匹配。请选择列表中的经济体，或按 Esc 恢复。": "Choose a matching market from the list, or press Esc to restore the selection.",
+  "GDP 年增长率": "GDP growth",
+  "通胀率": "Inflation",
+  "失业率": "Unemployment",
+  "数据方法 ↗": "Method ↗",
+  "比较市场 ↓": "Compare ↓",
+  "查看完整指标": "Full profile",
+  "打开地球，": "Explore",
+  "看看世界正在发生什么。": "the world.",
+  "旋转、缩放、点击。": "Rotate, zoom and select.",
+  "先选一个市场，再追踪它的变化。": "Choose a market and follow its indicators.",
+  "离线地球 · 本地渲染": "Rendered locally",
+  "拖动旋转 · 滚轮缩放 · 点击光点": "Drag to rotate · Scroll to zoom · Select a point",
+  "重置视角 ↺": "Reset view ↺",
+  "选择经济体": "Economy",
+  "搜索 25 个国家和地区": "Search 25 economies",
+  "消费价格通胀": "Consumer inflation",
+  "外资净流入 / GDP": "Net FDI / GDP",
+  "人均 GDP · 美元": "GDP per capita · USD",
+  "值得研究的问题": "Research question",
+  "查看原始经济数据 ↗": "World Bank data ↗",
+  "数据来源和统计口径 ↗": "Sources and definitions ↗",
+  "同一个世界，": "One world.",
+  "四种不同的增长逻辑。": "Four paths to growth.",
+  "从技术中心到制造增长，从成熟市场到跨境枢纽。观察不同，不代表给它们简单打分。": "Explore how technology, manufacturing and trade shape local demand.",
+  "AI 创新与技术商业化": "AI commercialization",
+  "研究模型、算力、芯片设计与企业软件的投入，最终由谁付费。": "Who pays for investment in AI infrastructure and enterprise tools?",
+  "查看美国指标 →": "US indicators →",
+  "产业链迁移与本地消费": "Supply chains and demand",
+  "跟踪制造业、外商投资和年轻消费者，辨别增长如何传导给小企业。": "Follow factories, foreign investment and younger consumers to see how smaller firms benefit.",
+  "查看越南指标 →": "Vietnam indicators →",
+  "效率竞争与商业模式重构": "Efficiency and business models",
+  "当获客成本和客户预算发生变化，哪些更具体的 AI 服务仍有购买理由。": "Which AI services remain attractive as budgets and customer acquisition costs change?",
+  "查看中国内地指标 →": "Mainland China indicators →",
+  "国际连接与专业服务": "Professional services",
+  "观察跨境交易、融资与专业服务需求，寻找连接不同市场的切入点。": "Look for connections between markets through financing, professional services and trade.",
+  "查看中国香港指标 →": "Hong Kong indicators →",
+  "谁在增长？": "Where is growth",
+  "让数据回答。": "picking up?",
+  "从 25 个经济体中筛选市场，查看 GDP 历史曲线，比较投资与就业。每一项数字都对应来源和统计年份。": "Filter 25 economies and compare growth history, investment and employment by reporting year.",
+  "拥有 GDP 数据的经济体": "GDP coverage",
+  "最近的 GDP 统计年份": "Latest GDP year",
+  "数据快照抓取日期": "Snapshot date",
+  "全球经济体榜单": "Rankings",
+  "选择指标": "Metric",
+  "选择区域": "Region",
+  "人均 GDP（美元）": "GDP per capita (USD)",
+  "全部区域": "All regions",
+  "从高到低 ↓": "High to low ↓",
+  "从低到高 ↑": "Low to high ↑",
+  "序号": "Rank",
+  "经济体": "Economy",
+  "相对数值": "Relative size",
+  "指标": "Value",
+  "年份": "Year",
+  "只比较观测值，未计算主观创业评分。": "Based on observed values only.",
+  "GDP 增长历史": "GDP growth history",
+  "自动采集最近约十年的实际 GDP 年增长率，识别增长与周期变化。": "Annual real GDP growth over roughly ten years. Compare up to five markets.",
+  "数据完整度": "Data coverage",
+  "经济体指标排序列表": "Markets ranked by indicator",
+  "所选市场研究提示": "Research question for the selected market",
+  "当前对比经济体": "Compared economies",
+  "添加经济体用于历史对比": "Add an economy",
+  "添加对比经济体": "Add economy",
+  "添加经济体": "Add economy",
+  "GDP 增长率": "GDP growth",
+  "人均 GDP": "GDP per capita",
+  "值得验证的真实商业问题": "Research question",
+  "查看这个经济体的原始数据 ↗": "View original data ↗",
+  "复制当前市场链接 ↗": "Copy market link ↗",
+  "已复制市场链接 ✓": "Market link copied ✓",
+  "↓ 下载 25 个经济体 CSV 数据": "↓ Download CSV for 25 economies",
+  "用数据对比，": "Compare indicators",
+  "让直觉接受检验。": "across markets.",
+  "统计年份不同，不能把经济增长率误读成今天的实时景气度。": "Reporting years differ. Annual figures do not measure current conditions.",
+  "重点市场比较": "Selected markets",
+  "GDP 增长率、通胀、失业率与人均 GDP": "Growth, inflation, unemployment and GDP per person",
+  "数据时间": "GDP year",
+  "— 代表暂缺数据，不代表 0": "— indicates missing data",
+  "点击经济体行可回到地球": "Select a row to return to the globe",
+  "技术正在前进。": "Research, code",
+  "创业正在发生。": "and new products.",
+  "把科研、开源活跃度与产品发布分开观察。每条信号都能回到原始来源。": "Follow research, open source and product launches through their original sources.",
+  "AI 论文关键词匹配": "AI keyword matches",
+  "AI Agents 新仓库检索": "New AI agent repositories",
+  "GitHub · 采集前 30 日": "GitHub · 30 days before collection",
+  "社区产品发布": "Product launches",
+  "Hacker News · 快照记录": "Hacker News · Snapshot",
+  "AI 开源项目": "Open-source AI",
+  "来自 GitHub 的公开仓库，按最近窗口检索。": "Public GitHub repositories in the snapshot.",
+  "前往 GitHub 继续探索 ↗": "Explore GitHub ↗",
+  "社区新产品": "New products",
+  "来自 Hacker News 的 Show HN，观察创业者在做什么。": "What makers are building on Show HN.",
+  "前往 Hacker News ↗": "Open Hacker News ↗",
+  "科研论文量、Star 数与产品发布量是不同维度的活动信号，不能直接代表融资、营收或技术突破。": "Papers, stars and launches measure different activities. None establish funding, revenue or breakthroughs.",
+  "看见信号之后，": "Three questions",
+  "继续追问三个问题。": "to ask next.",
+  "一份给所有创业者的开源研究清单。": "An open research checklist for founders.",
+  "哪里正在增长？": "Where is demand growing?",
+  "从 GDP、通胀、投资与就业出发，判断市场所处周期，再深入到具体行业。": "Use growth, prices, investment and jobs as starting points before investigating an industry.",
+  "什么能力正在贬值？": "Which skills are losing value?",
+  "看 AI 研究、开源项目与新产品的迭代，识别被自动化的旧流程和新需求。": "Look for automation and new needs in AI research, open source and product launches.",
+  "谁愿意持续付费？": "Who will keep paying?",
+  "把市场观察落到客户、预算、采购决策与交付成本，用真实交易继续验证。": "Test assumptions with real buyers, budgets, purchase decisions and delivery costs.",
+  "别只看自己所在的市场。": "Explore another market.",
+  "世界仍有人在增长、有人在创新、有人在赚钱。": "Growth and innovation happen in different places.",
+  "保持好奇，打开地图，看看下一步在哪里。": "Return to the globe and investigate your next question.",
+  "继续探索世界 ↗": "Explore the globe ↗",
+  "参与开源项目 ↗": "Contribute on GitHub ↗",
+  "由 Andy 发起 · 开源全球经济与技术观察": "Created by Andy · Open market research",
+  "东亚": "East Asia",
+  "东南亚": "Southeast Asia",
+  "南亚": "South Asia",
+  "北美": "North America",
+  "南美": "South America",
+  "欧洲": "Europe",
+  "中东": "Middle East",
+  "大洋洲": "Oceania",
+  "暂无": "N/A",
+  "暂无统计": "Not available",
+  "可交互地球。使用左右方向键旋转，拖拽或点击国家光点进行选择。": "Interactive globe. Use arrow keys to rotate, or choose a market from the list.",
+  "查看各年数据": "View annual figures",
+  "各年 GDP 增长率": "Annual GDP growth rates",
+  "正在读取历史数据…": "Loading annual figures…",
+  "各经济体 GDP 年增长率历史折线图，数据来自世界银行": "Annual GDP growth by economy, World Bank",
+  "美国": "United States",
+  "AI 研发投入怎样转化为企业客户愿意持续购买的产品？": "Which AI research investments lead to recurring enterprise purchases?",
+  "越南": "Vietnam",
+  "产业链迁移带来哪些可验证的软件、物流与本地服务需求？": "What demand for software, logistics and local services follows a shift in supply chains?",
+  "中国内地": "Mainland China",
+  "当获客成本上升，哪些 AI 服务能明确改善企业利润？": "Which AI services can improve margins as acquisition costs rise?",
+  "中国香港": "Hong Kong SAR",
+  "国际交易与专业服务的哪部分需求正在增加？": "Where is demand growing in international trade and professional services?",
+  "新加坡": "Singapore",
+  "区域总部的技术预算如何流向可交付的服务？": "Which services benefit from regional headquarters’ technology budgets?",
+  "中国台湾": "Taiwan",
+  "半导体与 AI 计算供应链的增量机会在哪里？": "Where is demand growing in semiconductor and AI computing supply chains?",
+  "日本": "Japan",
+  "老龄化与企业自动化能催生哪些稳定付费场景？": "Which automation services will businesses keep buying as the population ages?",
+  "韩国": "South Korea",
+  "半导体、制造和内容产业的价值链正在如何改变？": "How are manufacturing, chips and the content industry changing?",
+  "印度": "India",
+  "软件、制造与消费市场中有哪些尚未被满足的需求？": "What needs remain unmet in software, manufacturing and consumer markets?",
+  "印度尼西亚": "Indonesia",
+  "年轻人口与数字服务能否支撑可持续客单价？": "Can a younger population support sustainable pricing for digital services?",
+  "马来西亚": "Malaysia",
+  "数据中心与制造业投资怎样传导到本地中小企业？": "How does investment in data centers and manufacturing reach smaller firms?",
+  "泰国": "Thailand",
+  "旅游、零售和制造的数字化投资集中在哪里？": "Where is digital investment concentrated in tourism, retail and manufacturing?",
+  "菲律宾": "Philippines",
+  "服务外包与 AI 的结合创造哪些新岗位和业务？": "What roles emerge when AI meets outsourced services?",
+  "澳大利亚": "Australia",
+  "高人工成本的行业有哪些自动化采购机会？": "Which labor-intensive industries are buying automation?",
+  "新西兰": "New Zealand",
+  "相对较小的国内市场适合哪类可跨境产品？": "Which products can expand beyond a small domestic market?",
+  "德国": "Germany",
+  "工业企业采用 AI 时最迫切的成本和效率问题是什么？": "Which industrial costs make a business case for AI adoption?",
+  "英国": "United Kingdom",
+  "金融及专业服务愿为哪些 AI 产品付费？": "Which AI tools will finance and professional services firms pay for?",
+  "法国": "France",
+  "科研成果与本地商业采购之间有哪些鸿沟？": "What slows the path from research to local procurement?",
+  "荷兰": "Netherlands",
+  "港口、物流和芯片产业中的新需求来自哪里？": "Where is new demand emerging in ports, logistics and semiconductors?",
+  "瑞士": "Switzerland",
+  "高附加值专业服务如何结合 AI 做更深的交付？": "How can AI improve delivery of specialist services?",
+  "阿联酋": "United Arab Emirates",
+  "数字基础设施投入能否转为长期经营收入？": "Can investment in digital infrastructure lead to recurring revenue?",
+  "沙特阿拉伯": "Saudi Arabia",
+  "大型项目怎样形成可持续的本地服务市场？": "Which local services remain viable after a large project ends?",
+  "巴西": "Brazil",
+  "支付、零售和数字消费的真实增长在哪里？": "Where are payments, retail and digital spending growing?",
+  "墨西哥": "Mexico",
+  "近岸制造如何拉动本地供应链与企业软件需求？": "How does nearshoring affect local suppliers and software demand?",
+  "加拿大": "Canada",
+  "研究与工程人才优势如何形成可持续的商业产品？": "Which businesses can turn research and engineering talent into viable products?"
+};
+  const key = site + '.language';
+  const choice = new URLSearchParams(location.search).get('lang');
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  const valid = x => x === 'zh' || x === 'en';
+  let english = valid(choice) ? choice === 'en' : valid(saved) ? saved === 'en' : !/^zh/i.test(navigator.language);
+  const pick = (zh,en) => english ? en : zh;
+  const originals = new WeakMap();
+  const has = str => Object.hasOwn(labels,str);
+  function translate(node,attr) {
+    const text = attr ? node.getAttribute(attr) : node.data;
+    if (!text) return;
+    const prior = originals.get(node)?.[attr];
+    const source = prior && prior.translated === text ? prior.source : text;
+    const trim = source.trim();
+    if (!has(trim)) return;
+    const translated = source.replace(trim,()=>labels[trim]);
+    const next = pick(source,translated);
+    if (text === next) return;
+    if (!originals.has(node)) originals.set(node,{});
+    originals.get(node)[attr] = {source,translated};
+    if (attr) node.setAttribute(attr,next);
+    else {
+      const el = node.parentElement;
+      if (el?.tagName === 'OPTION' && !el.hasAttribute('value')) el.value = source;
+      node.data = next;
+    }
+  }
+  function localize(root) {
+    if (!root || (root.parentElement?.closest('pre,script,style,textarea,[translate="no"]'))) return;
+    if (root.nodeType === 3) { translate(root,''); return; }
+    if (root.nodeType !== 1) return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{
+      acceptNode(n){ return n.nodeType===1 && n.matches('pre,script,style,textarea,[translate="no"]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+    });
+    let n=root;
+    do {
+      if (n.nodeType===3) translate(n,'');
+      else if(n.hasAttributes()) for(const a of ['aria-label','placeholder','title']) if(n.hasAttribute(a)) translate(n,a);
+    } while ((n=walker.nextNode()));
+  }
+  function metadata(){
+    document.documentElement.lang = pick('zh-CN','en');
+    document.title = pick(...titles);
+    for (const el of document.querySelectorAll('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]')) el.content=pick(...descriptions);
+    for (const el of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]')) el.content=document.title;
+    document.querySelector('meta[property="og:locale"]').content=pick('zh_CN','en_US');
+    document.querySelector('meta[property="og:locale:alternate"]').content=pick('en_US','zh_CN');
+  }
+  function apply(){
+    for (const b of document.querySelectorAll('[data-language]')) {
+      b.textContent=pick('EN','中文');
+      b.lang=pick('en','zh-CN');
+      b.setAttribute('aria-label',pick('EN · Switch to English','中文 · 切换为中文'));
+    }
+    localize(document.body);
+  }
+  async function copyLink(button,link){
+    let s=button.nextElementSibling;
+    if (!s?.matches('.share-feedback')) {
+      s=document.createElement('span'); s.className='share-feedback'; s.role='status'; button.after(s);
+    }
+    s.replaceChildren();
+    try {
+      await navigator.clipboard.writeText(String(link));
+      s.textContent=pick('已复制链接','Link copied');
+      setTimeout(()=>{if(!s.children.length)s.replaceChildren()},2500);
+    } catch {
+      const f=document.createElement('input'); f.value=link; f.readOnly=true;
+      f.className='copy-link-field'; f.setAttribute('aria-label',pick('手动复制链接','Copy link manually'));
+      s.append(f); f.focus(); f.select();
+    }
+  }
+  metadata();
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('[data-language]'))return;
+    english=!english;
+    const lang=pick('zh','en');
+    try {localStorage.setItem(key,lang)} catch {}
+    if (valid(choice)) {
+      const u=new URL(location.href); u.searchParams.set('lang',lang);
+      try {history.replaceState(history.state,'',u)} catch {}
+    }
+    metadata(); apply();
+    window.dispatchEvent(new Event('site-language'));
+  });
+  document.addEventListener('DOMContentLoaded',()=>{
+    apply();
+    if (live) new MutationObserver(records=>{
+      if(!english)return;
+      for (const r of records) {
+        if (r.type==='characterData') localize(r.target);
+        else for(const n of r.addedNodes) localize(n);
+      }
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  });
+  return {pick,localize,apply,copyLink,get english(){return english}};
+})();
+
+</script>
 </head>
 <body>
   <a class="skip" href="#globe-section">跳转到地球地图</a>
   <header class="topbar">
     <div class="nav container">
-      <a class="brand" href="#" aria-label="全球机会雷达首页">
+      <a class="brand" href="#">
         <span class="brand-icon" aria-hidden="true"><span></span></span>
         <span>Global<span class="brand-light">Radar</span></span><small>全球机会雷达</small>
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a href="#globe-section">全球地图</a><a href="#perspectives">四个市场</a><a href="#explorer">市场对比</a><a href="#dashboard">经济数据</a><a href="#signals">AI 与创业</a>
       </nav>
-      <a class="nav-github" href="https://github.com/AIPMAndy/global-opportunity-radar" target="_blank" rel="noopener noreferrer">GitHub 开源 <span aria-hidden="true">↗</span></a>
+      <a class="nav-github" href="https://github.com/AIPMAndy/global-opportunity-radar" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><button type="button" class="language" data-language aria-label="EN · Switch to English" lang="en">EN</button>
     </div>
   </header>
   <main>
-    <section class="hero container" id="top">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> GLOBAL INTELLIGENCE <span class="eyebrow-divider">/</span> OPEN SOURCE</div>
-        <h1>世界在变化。<br><span class="hero-gradient">机会在哪里？</span></h1>
-        <p class="hero-intro">同样是 2026 年，有些市场在加速创新，有些市场正在重新分配机会。把世界放在一颗地球上，观察经济、AI 和创业的真实信号。</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#globe-section">开始探索 <span>↗</span></a><a class="btn btn-outline" href="#how">了解数据方法</a></div>
-        <div class="hero-proof"><span><strong>25</strong> 个重点经济体</span><i></i><span><strong>4</strong> 类开放数据源</span><i></i><span><strong>10y</strong> GDP 历史趋势</span></div>
+    <section class="atlas" id="top">
+      <div class="container atlas-grid">
+        <div class="readout">
+          <div class="instrument">GLOBAL RADAR　/　25 <span>个经济体</span></div>
+          <h1>全球机会雷达</h1>
+          <p>选一个市场，查看它的增长、物价和就业。每项指标都标明统计年份。</p>
+          <div class="market-choice"><select aria-label="选择市场" id="market"></select>
+            <button id="market-link" title="复制当前市场链接" data-copy-link>复制市场链接</button>
+          </div>
+          <div class="snapshot" aria-live="polite">
+            <div><span>GDP 年增长率</span><b id="quick-gdp">—</b><small id="quick-year-gdp">—</small></div>
+            <div><span>通胀率</span><b id="quick-inflation">—</b><small id="quick-year-inflation">—</small></div>
+            <div><span>失业率</span><b id="quick-unemployment">—</b><small id="quick-year-unemployment">—</small></div>
+          </div>
+          <div class="atlas-source"><span id="capture">World Bank · WDI</span> · <a href="#how">数据方法 ↗</a></div>
+          <div class="atlas-actions"><a href="#explorer" id="to-compare">比较市场 ↓</a><a href="#globe-section">查看完整指标</a></div>
+        </div>
+        <div class="scope"><div class="reticle"></div>
+          <canvas id="hero-earth" width="560" height="560" aria-label="可交互地球"></canvas>
+          <div class="geo-point"><span id="route">USA</span><span id="coordinates"></span></div>
+          <button id="spin" type="button" aria-pressed="false">暂停自转</button>
+        </div>
       </div>
-      <div class="hero-planet" aria-hidden="true">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <canvas id="hero-earth" width="560" height="560" aria-label="首屏可交互地球，拖动旋转或点击国家光点"></canvas>
-        <span class="planet-note note-one"><b>AI</b> 技术跃迁</span><span class="planet-note note-two"><b>↗</b> 新增长市场</span>
-        <span class="hero-planet-caption">GLOBAL VIEW / 2026</span>
-      </div>
+      <div class="shortcuts container"><a href="#globe-section">全球地图</a><a href="#perspectives">四个市场</a><a href="#explorer">市场对比</a><a href="#dashboard">经济数据</a><a href="#signals">AI 与创业</a></div>
     </section>
-    <section class="strip"><div class="container strip-inner"><span>观察世界 · 发现变化 · 验证机会</span><span class="strip-mid">THE WORLD IS STILL MOVING</span><a href="#globe-section">向下探索 <span>↓</span></a></div></section>
-
     <section class="section container" id="globe-section">
       <div class="section-heading"><div><div class="section-index">01 / EXPLORE THE WORLD</div><h2>打开地球，<br>看看世界正在发生什么。</h2></div><p>旋转、缩放、点击。<br>先选一个市场，再追踪它的变化。</p></div>
       <div class="globe-layout">
@@ -59,11 +412,11 @@
             <div class="earth-side-label">25 ECONOMIES <span>·</span> GLOBAL VIEW</div>
             <div class="earth-tip">拖动旋转 · 滚轮缩放 · 点击光点</div>
           </div>
-          <div class="earth-controls"><div class="focus-buttons" id="focus-buttons"><button type="button" data-country="USA" class="active">美国</button><button type="button" data-country="VNM">越南</button><button type="button" data-country="CHN">中国内地</button><button type="button" data-country="HKG">中国香港</button><button type="button" data-country="SGP">新加坡</button></div><button class="reset-earth" id="reset-earth" type="button" aria-label="重置地球视角">重置视角 ↺</button></div>
+          <div class="earth-controls"><div class="focus-buttons" id="focus-buttons"><button type="button" data-country="USA" class="active">美国</button><button type="button" data-country="VNM">越南</button><button type="button" data-country="CHN">中国内地</button><button type="button" data-country="HKG">中国香港</button><button type="button" data-country="SGP">新加坡</button></div><button class="reset-earth" id="reset-earth" type="button">重置视角 ↺</button></div>
         </div>
         <aside class="place-card" aria-live="polite">
           <div class="place-top"><span class="section-index">ECONOMY PROFILE</span><span class="profile-status" id="profile-status">公开数据</span></div>
-          <div class="select-row"><label for="country-search">选择经济体</label><input id="country-search" type="search" list="country-list" placeholder="搜索 25 个国家和地区" autocomplete="off"><datalist id="country-list"></datalist></div>
+          <div class="select-row"><label for="country-search">选择经济体</label><input id="country-search" aria-describedby="country-status" type="search" list="country-list" placeholder="搜索 25 个国家和地区" autocomplete="off"><datalist id="country-list"></datalist><span id="country-status" role="status"></span></div>
           <div class="place-name"><span id="place-region">NORTH AMERICA</span><h3 id="place-title">美国</h3><p id="place-english">United States</p></div>
           <div class="big-measure"><span>GDP 年增长率</span><div><strong id="metric-gdp">—</strong><small id="year-gdp">暂无统计</small></div></div>
           <div class="measure-grid">
@@ -90,12 +443,12 @@
     </div></section>
 
 
-    <section class="section container explorer-section" id="explorer" aria-labelledby="explorer-title">
+    <section class="section container explorer-section" id="explorer" tabindex="-1" aria-labelledby="explorer-title">
       <div class="ex-hero">
-        <div><span class="ex-eyebrow">06 / GLOBAL MARKET EXPLORER</span><h2 id="explorer-title">谁在增长？<br>让数据回答。</h2></div>
+        <div><span class="ex-eyebrow">03 / GLOBAL MARKET EXPLORER</span><h2 id="explorer-title">谁在增长？<br>让数据回答。</h2></div>
         <p>从 25 个经济体中筛选市场，查看 GDP 历史曲线，比较投资与就业。每一项数字都对应来源和统计年份。</p>
       </div>
-      <div class="ex-statline" aria-label="数据完整度">
+      <div class="ex-statline" role="group" aria-label="数据完整度">
         <div class="ex-stat"><span>拥有 GDP 数据的经济体</span><strong id="ex-coverage">—</strong></div>
         <div class="ex-stat"><span>最近的 GDP 统计年份</span><strong id="ex-latest-year">—</strong></div>
         <div class="ex-stat"><span>数据快照抓取日期</span><strong id="ex-captured">—</strong></div>
@@ -113,20 +466,24 @@
             <button type="button" id="ex-sort">从高到低 ↓</button>
           </div>
           <div class="ex-ranking-head" aria-hidden="true"><span>序号</span><span>经济体</span><span>相对数值</span><span>指标</span><span>年份</span></div>
-          <div id="ex-ranking" class="ex-ranking" aria-label="经济体指标排序列表"></div>
+          <div id="ex-ranking" class="ex-ranking" role="group" aria-label="经济体指标排序列表"></div>
           <div class="ex-pane-foot"><span>只比较观测值，未计算主观创业评分。</span><button type="button" id="ex-more">查看全部 25 个</button></div>
         </div>
         <div class="ex-panel">
           <div class="ex-pane-head"><h3>GDP 增长历史</h3><p>自动采集最近约十年的实际 GDP 年增长率，识别增长与周期变化。</p></div>
           <div class="ex-legend-wrap">
-            <div class="ex-legend" id="ex-legend" aria-label="当前对比经济体"></div>
+            <div class="ex-legend" id="ex-legend" role="group" aria-label="当前对比经济体"></div>
             <label class="sr-only" for="ex-add-economy">添加经济体</label><select id="ex-add-economy" aria-label="添加经济体用于历史对比"><option value="">添加经济体</option></select>
           </div>
           <div class="ex-trend-area" id="ex-trend" aria-live="polite"><div class="ex-chart-empty">正在读取历史数据…</div></div>
           <div class="ex-note" id="ex-trend-period">历史值以世界银行公布的统计年份为准。</div>
+          <details class="ex-values" id="ex-values" hidden>
+           <summary>查看各年数据</summary>
+           <div class="ex-value-scroll" role="region" aria-label="各年 GDP 增长率" tabindex="0"></div>
+          </details>
         </div>
       </div>
-      <div class="ex-market" aria-label="所选市场研究提示">
+      <div class="ex-market" role="group" aria-label="所选市场研究提示">
         <div>
           <div class="ex-market-kicker">SELECTED ECONOMY / RESEARCH BRIEF</div>
           <h3 id="ex-market-name">美国</h3><small id="ex-market-english">United States</small>
@@ -142,22 +499,22 @@
     </section>
 
     <section class="section container" id="dashboard">
-      <div class="section-heading"><div><div class="section-index">03 / ECONOMIC INDICATORS</div><h2>用数据对比，<br>让直觉接受检验。</h2></div><p>统计年份不同，不能把经济增长率误读成今天的实时景气度。</p></div>
+      <div class="section-heading"><div><div class="section-index">04 / ECONOMIC INDICATORS</div><h2>用数据对比，<br>让直觉接受检验。</h2></div><p>统计年份不同，不能把经济增长率误读成今天的实时景气度。</p></div>
       <div class="comparison"><div class="comparison-top"><div><h3>重点市场比较</h3><p>GDP 增长率、通胀、失业率与人均 GDP</p></div><span>WORLD BANK · LATEST AVAILABLE YEAR</span></div><div class="table-scroll"><table><thead><tr><th>经济体</th><th>GDP 增长率</th><th>通胀率</th><th>失业率</th><th>人均 GDP</th><th>数据时间</th></tr></thead><tbody id="compare-body"><tr><td colspan="6" class="empty-cell">正在读取公开数据…</td></tr></tbody></table></div><div class="comparison-bottom"><span>— 代表暂缺数据，不代表 0</span><span>点击经济体行可回到地球</span></div></div>
     </section>
 
     <section class="section section-night" id="signals"><div class="container">
-      <div class="section-heading light-heading"><div><div class="section-index">04 / AI & STARTUP SIGNALS</div><h2>技术正在前进。<br><span>创业正在发生。</span></h2></div><p>把科研、开源活跃度与产品发布分开观察。每条信号都能回到原始来源。</p></div>
-      <div class="signal-stats"><div><span>AI 论文关键词匹配</span><strong id="openalex-count">—</strong><small id="openalex-period">OpenAlex · 上一自然月</small></div><div><span>AI Agents 新仓库检索</span><strong id="github-count">—</strong><small>GitHub · 最近 30 日</small></div><div><span>社区产品发布</span><strong id="hn-count">—</strong><small>Hacker News · 最新检索结果</small></div></div>
-      <div class="signal-board"><div class="signal-column"><div class="signal-column-head"><span><i class="blue-dot"></i> OPEN SOURCE</span><h3>最新 AI 开源项目</h3><p>来自 GitHub 的公开仓库，按最近窗口检索。</p></div><div id="github-feed" class="feed-items"><div class="feed-empty">正在读取开源项目…</div></div><a href="https://github.com/topics/ai-agents" target="_blank" rel="noopener noreferrer" class="signal-source">前往 GitHub 继续探索 ↗</a></div><div class="signal-column"><div class="signal-column-head"><span><i class="purple-dot"></i> BUILD IN PUBLIC</span><h3>正在发布的新产品</h3><p>来自 Hacker News 的 Show HN，观察创业者在做什么。</p></div><div id="hn-feed" class="feed-items"><div class="feed-empty">正在读取产品发布…</div></div><a href="https://news.ycombinator.com/show" target="_blank" rel="noopener noreferrer" class="signal-source">前往 Hacker News ↗</a></div></div>
+      <div class="section-heading light-heading"><div><div class="section-index">05 / AI & STARTUP SIGNALS</div><h2>技术正在前进。<br><span>创业正在发生。</span></h2></div><p>把科研、开源活跃度与产品发布分开观察。每条信号都能回到原始来源。</p></div>
+      <div class="signal-stats"><div><span>AI 论文关键词匹配</span><strong id="openalex-count">—</strong><small id="openalex-period">OpenAlex · 上一自然月</small></div><div><span>AI Agents 新仓库检索</span><strong id="github-count">—</strong><small>GitHub · 采集前 30 日</small></div><div><span>社区产品发布</span><strong id="hn-count">—</strong><small>Hacker News · 快照记录</small></div></div>
+      <div class="signal-board"><div class="signal-column"><div class="signal-column-head"><span><i class="blue-dot"></i> OPEN SOURCE</span><h3>AI 开源项目</h3><p>来自 GitHub 的公开仓库，按最近窗口检索。</p></div><div id="github-feed" class="feed-items"><div class="feed-empty">正在读取开源项目…</div></div><a href="https://github.com/topics/ai-agents" target="_blank" rel="noopener noreferrer" class="signal-source">前往 GitHub 继续探索 ↗</a></div><div class="signal-column"><div class="signal-column-head"><span><i class="purple-dot"></i> BUILD IN PUBLIC</span><h3>社区新产品</h3><p>来自 Hacker News 的 Show HN，观察创业者在做什么。</p></div><div id="hn-feed" class="feed-items"><div class="feed-empty">正在读取产品发布…</div></div><a href="https://news.ycombinator.com/show" target="_blank" rel="noopener noreferrer" class="signal-source">前往 Hacker News ↗</a></div></div>
       <div class="signal-disclaimer">科研论文量、Star 数与产品发布量是不同维度的活动信号，不能直接代表融资、营收或技术突破。</div>
     </div></section>
 
-    <section class="section container method-section" id="how"><div class="section-heading"><div><div class="section-index">05 / HOW WE THINK</div><h2>看见信号之后，<br>继续追问三个问题。</h2></div><p>一份给所有创业者的开源研究清单。</p></div>
+    <section class="section container method-section" id="how"><div class="section-heading"><div><div class="section-index">06 / HOW WE THINK</div><h2>看见信号之后，<br>继续追问三个问题。</h2></div><p>一份给所有创业者的开源研究清单。</p></div>
       <div class="method-grid"><article><span class="method-number">01</span><h3>哪里正在增长？</h3><p>从 GDP、通胀、投资与就业出发，判断市场所处周期，再深入到具体行业。</p><span>ECONOMY</span></article><article><span class="method-number">02</span><h3>什么能力正在贬值？</h3><p>看 AI 研究、开源项目与新产品的迭代，识别被自动化的旧流程和新需求。</p><span>TECHNOLOGY</span></article><article><span class="method-number">03</span><h3>谁愿意持续付费？</h3><p>把市场观察落到客户、预算、采购决策与交付成本，用真实交易继续验证。</p><span>BUSINESS</span></article></div>
     </section>
     <section class="closing"><div class="container closing-inner"><span class="section-index">KEEP EXPLORING</span><h2>别只看自己所在的市场。</h2><p>世界仍有人在增长、有人在创新、有人在赚钱。<br>保持好奇，打开地图，看看下一步在哪里。</p><div><a class="btn btn-primary" href="#globe-section">继续探索世界 ↗</a><a class="btn btn-outline" href="https://github.com/AIPMAndy/global-opportunity-radar" target="_blank" rel="noopener noreferrer">参与开源项目 ↗</a></div></div></section>
   </main>
-  <footer><div class="container footer-inner"><div><span class="footer-brand">◉ GlobalRadar</span><p>由 AI 酋长 Andy 发起 · 开源全球经济与技术观察</p></div><div class="footer-right"><a href="https://github.com/AIPMAndy/global-opportunity-radar" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank</a><a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a><span>© 2026 Global Opportunity Radar</span></div></div></footer>
+  <footer><div class="container footer-inner"><div><span class="footer-brand">◉ GlobalRadar</span><p>由 Andy 发起 · 开源全球经济与技术观察</p></div><div class="radar-contact" id="brand-contact"><div><span>微信</span> <strong id="wechat-id">AIPMAndy</strong> <button id="copy-wechat">复制微信号</button></div><span id="wechat-status" role="status"></span><a href="https://x.com/AIPMAndy">X @AIPMAndy ↗</a>　<a href="https://metaver.vip/">个人官网 ↗</a>　<a href="https://www.a6no1.cn/">公司官网 ↗</a></div><div class="footer-right"><a href="https://github.com/AIPMAndy/global-opportunity-radar" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank</a><a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a><span>© 2026 Global Opportunity Radar</span></div></div></footer>
 </body>
 </html>

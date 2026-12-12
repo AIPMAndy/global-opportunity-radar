@@ -1,6 +1,7 @@
 /* Global Opportunity Radar v2.1 — evidence-first market explorer. No charting libraries. */
 (function () {
   "use strict";
+  const T=siteUI.pick;
   const byId = id => document.getElementById(id);
   const METRICS = {
     gdp: {name:"GDP 年增长率",suffix:"%",code:"NY.GDP.MKTP.KD.ZG"},
@@ -10,8 +11,10 @@
     income: {name:"人均 GDP",suffix:" 美元",code:"NY.GDP.PCAP.CD"}
   };
   const COLORS = ["#1677f0","#ff9356","#9d6df0","#0ea5a4","#d86ac5"];
+  const metricNames={gdp:"GDP growth",inflation:"Inflation",unemployment:"Unemployment",income:"GDP per capita",fdi:"FDI / GDP"};
   const DEFAULT = ["USA","VNM","CHN","HKG"];
   let snapshot = null;
+  let loadingSnapshot=true;
   let countries = [];
   let selected = "USA";
   let activeMetric = "gdp";
@@ -40,11 +43,12 @@
     setText("ex-coverage",covered+"/"+all.length);
     setText("ex-latest-year",years.length?String(years[0]):"—");
     setText("ex-captured",capture);
-    setText("ex-quality-note",covered ? "GDP 可用 "+covered+"/"+all.length+" · 统计年份依各经济体分别标注 · 数据抓取不等于经济指标实时发布" : "尚无可用经济数据。地球与研究卡片仍可浏览，后台采集成功后会自动显示数值。");
+    setText("ex-quality-note",siteUI.english?"GDP coverage "+covered+"/"+all.length+" · Check each reporting year.":covered ? "GDP 可用 "+covered+"/"+all.length+" · 统计年份依各经济体分别标注 · 数据抓取不等于经济指标实时发布" : "尚无可用经济数据。地球与研究卡片仍可浏览，后台采集成功后会自动显示数值。");
   }
   function renderRanking() {
     const host = byId("ex-ranking");
     if(!host)return;
+    const previous=host.contains(document.activeElement)?document.activeElement.dataset.market:null;
     host.replaceChildren();
     let rows = countries.filter(c=>region==="ALL" || c.region===region).map(c=>({c,entry:datum(c.code,activeMetric)}));
     rows.sort((a,b)=>{
@@ -62,8 +66,10 @@
       const val=numeric(entry?.value)?Number(entry.value):null;
       const button=document.createElement("button");
       button.type="button";
+      button.dataset.market=c.code;
+      button.setAttribute("aria-pressed",String(c.code===selected));
       button.className="ex-rank-row"+(c.code===selected?" is-selected":"");
-      button.setAttribute("aria-label",c.name+", "+METRICS[activeMetric].name+" "+(val===null?"暂无数据":format(val,activeMetric))+", 点击查看经济体");
+      button.setAttribute("aria-describedby","ex-rank-sub");
       const rank=document.createElement("span");rank.className="ex-rank-n";rank.textContent=String(i+1).padStart(2,"0");
       const name=document.createElement("span");name.className="ex-rank-name";name.textContent=c.name;
       const track=document.createElement("span");track.className="ex-rank-track";
@@ -73,12 +79,13 @@
       const value=document.createElement("span");value.className="ex-rank-value";value.textContent=format(val,activeMetric);
       const year=document.createElement("span");year.className="ex-rank-year";year.textContent=entry?.year?String(entry.year):"暂无";
       button.append(rank,name,track,value,year);
-      button.addEventListener("click",()=>{selected=c.code;renderRanking();renderMarket();if(window.RadarCore?.selectCountry)window.RadarCore.selectCountry(c.code,false)});
+      button.addEventListener("click",()=>window.RadarCore.selectCountry(c.code,false));
       host.append(button);
+      if(c.code===previous)button.focus({preventScroll:true});
     }
     if(!rows.length){host.textContent="没有符合条件的经济体。";return}
-    setText("ex-rank-sub",METRICS[activeMetric].name+" · "+(order==="desc"?"从高到低":"从低到高")+" · 每行标注各自统计年份");
-    const more=byId("ex-more");if(more){more.hidden=rows.length<=10;more.textContent=showAll?"收起榜单":"查看全部 "+rows.length+" 个经济体"}
+    setText("ex-rank-sub",siteUI.english?metricNames[activeMetric]+" · "+(order==="desc"?"High to low":"Low to high")+" · Years shown per row":METRICS[activeMetric].name+" · "+(order==="desc"?"从高到低":"从低到高")+" · 每行标注各自统计年份");
+    const more=byId("ex-more");if(more){more.hidden=rows.length<=10;more.textContent=siteUI.english?(showAll?"Show less":"Show all "+rows.length):showAll?"收起榜单":"查看全部 "+rows.length+" 个经济体"}
   }
   function renderMarket() {
     const c=economy(selected)||countries[0];if(!c)return;
@@ -86,7 +93,7 @@
     setText("ex-market-name",c.name);
     setText("ex-market-english",c.english);
     setText("ex-market-gdp",format(g?.value,"gdp"));
-    setText("ex-market-year",g?.year?String(g.year)+" 年数据":"缺少 GDP 统计");
+    setText("ex-market-year",g?.year?String(g.year)+T(" 年数据",""):"缺少 GDP 统计");
     setText("ex-market-fdi",format(f?.value,"fdi"));
     setText("ex-market-income",format(income?.value,"income"));
     setText("ex-market-question",c.question||"哪些客户愿意为新的解决方案持续付费？");
@@ -94,35 +101,78 @@
     if(link)link.href="https://api.worldbank.org/v2/country/"+encodeURIComponent(c.code)+"/indicator/NY.GDP.MKTP.KD.ZG?format=json";
   }
   function renderLegend(){
-    const el=byId("ex-legend");if(!el)return;el.replaceChildren();
+    const el=byId("ex-legend");if(!el)return;
+    const index=[...el.children].indexOf(document.activeElement);
+    el.replaceChildren();
     for(const code of chosen){
       const c=economy(code);if(!c)continue;
       const pill=document.createElement("button");pill.className="ex-legend-pill";pill.type="button";
       pill.style.setProperty("--series-color",COLORS[Array.from(chosen).indexOf(code)%COLORS.length]);
-      pill.textContent=c.name+" ×";pill.title="取消显示 "+c.name;
+      const name=T(c.name,c.english);
+      pill.disabled=chosen.size===1;
+      pill.textContent=name+(pill.disabled?"":" ×");
+      pill.title=pill.disabled?T("至少保留一个经济体","Keep at least one market"):T("取消显示 "+c.name,"Remove "+c.english);
+      pill.setAttribute("aria-label",pill.textContent+" · "+pill.title);
       pill.addEventListener("click",()=>{if(chosen.size<=1)return;chosen.delete(code);renderTrend()});
       el.append(pill);
     }
     const chooser=byId("ex-add-economy");
+    if(index>=0){
+      const next=chosen.size>1?el.children[Math.min(index,chosen.size-1)]:chooser;
+      next?.focus({preventScroll:true});
+    }
     if(chooser){chooser.replaceChildren(new Option("添加对比经济体",""));for(const c of countries){if(!chosen.has(c.code))chooser.add(new Option(c.name,c.code))}chooser.value=""}
   }
   function renderTrend(){
     renderLegend();
+    drawTrend();
+  }
+  function annualFigures(years,traces){
+    const display=byId("ex-values");
+    const table=document.createElement("table");
+    const head=table.createTHead().insertRow();
+    const heading=(row,text,scope)=>{
+      const cell=document.createElement("th");
+      cell.scope=scope;cell.textContent=text;row.append(cell);
+    };
+    heading(head,T("年份","Year"),"col");
+    for(const line of traces){
+      const market=economy(line.code);
+      heading(head,T(market.name,market.english),"col");
+    }
+    const body=table.createTBody();
+    for(const year of [...years].reverse()){
+      const row=body.insertRow();
+      heading(row,year,"row");
+      for(const line of traces){
+        const point=line.points.find(p=>p.year===year);
+        row.insertCell().textContent=point?format(point.value,"gdp"):"—";
+      }
+    }
+    display.querySelector(".ex-value-scroll").replaceChildren(table);
+    display.hidden=false;
+  }
+  function drawTrend(){
     const host=byId("ex-trend");if(!host)return;host.replaceChildren();
     const traces=[...chosen].map((code,index)=>({code,color:COLORS[index%COLORS.length],points:sparkPoints(code)}));
     const available=traces.filter(t=>t.points.length>=2);
     const all=available.flatMap(t=>t.points);
     if(!available.length){
       const empty=document.createElement("div");empty.className="ex-chart-empty";
-      empty.textContent=snapshot?.collected_at?"当前快照缺少连续 GDP 历史数据，等待下一次数据更新。":"历史曲线将在首次数据采集成功后显示。";
-      host.append(empty);setText("ex-trend-period","GDP 实际增速（年度）· 世界银行");return;
+      byId("ex-values").hidden=true;
+      empty.textContent=loadingSnapshot?T("正在读取历史数据…","Loading annual figures…"):snapshot?.collected_at?T("这些经济体的历史数据不足，请添加其他经济体。","Not enough historical data. Add another market."):T("暂无历史数据。","Historical data is unavailable.");
+      host.append(empty);setText("ex-trend-period",T("GDP 实际增速（年度）· 世界银行","Annual GDP growth · World Bank"));return;
     }
     const years=[...new Set(all.map(p=>p.year))].sort((a,b)=>a-b);
     const loY=years[0],hiY=years[years.length-1];
     const values=all.map(p=>p.value);let yMin=Math.min(...values),yMax=Math.max(...values);
     const pad=Math.max((yMax-yMin)*.18,.8);yMin=Math.floor((yMin-pad)*10)/10;yMax=Math.ceil((yMax+pad)*10)/10;
     if(yMax<=yMin)yMax=yMin+1;
-    const W=820,H=300,left=60,right=18,top=25,bottom=44;
+    annualFigures(years,traces);
+    const style=getComputedStyle(host);
+    const W=Math.max(200,host.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight));
+    const H=Math.round(Math.min(300,Math.max(204,W*.52)));
+    const left=54,right=18,top=18,bottom=35;
     const px=year=>left+(year-loY)/Math.max(1,hiY-loY)*(W-left-right);
     const py=value=>top+(yMax-value)/(yMax-yMin)*(H-top-bottom);
     const ns="http://www.w3.org/2000/svg";const svg=document.createElementNS(ns,"svg");
@@ -132,12 +182,15 @@
     for(let i=0;i<=4;i++){
       const val=yMin+(yMax-yMin)*i/4,y=py(val);
       add("line",{x1:left,y1:y,x2:W-right,y2:y,stroke:"#e9eef6","stroke-width":1});
-      add("text",{x:left-11,y:y+4,"text-anchor":"end",fill:"#8090a5","font-size":12},val.toFixed(1)+"%");
+      add("text",{x:left-11,y:y+4,"text-anchor":"end",fill:"#465972","font-size":12},val.toFixed(1)+"%");
     }
-    const step=Math.max(1,Math.ceil(years.length/7));
-    years.filter((y,i)=>i%step===0 || i===years.length-1).forEach(year=>{
-      add("text",{x:px(year),y:H-14,"text-anchor":"middle",fill:"#8090a5","font-size":12},String(year));
-    });
+    let lastLabel=-Infinity;
+    for(const year of years){
+      const x=px(year);
+      if(year!==hiY&&(x-lastLabel<46||px(hiY)-x<46))continue;
+      add("text",{x,y:H-10,"text-anchor":"middle",fill:"#465972","font-size":12},String(year));
+      lastLabel=x;
+    }
     for(const t of available){
       const fragments=[];let segment=[];
       for(const p of t.points){
@@ -145,21 +198,21 @@
         segment.push(p);
       }
       if(segment.length)fragments.push(segment);
-      for(const frag of fragments){if(frag.length>1)add("polyline",{points:frag.map(p=>px(p.year).toFixed(1)+","+py(p.value).toFixed(1)).join(" "),fill:"none",stroke:t.color,"stroke-width":3.4,"stroke-linecap":"round","stroke-linejoin":"round"})}
+      for(const frag of fragments){if(frag.length>1)add("polyline",{points:frag.map(p=>px(p.year).toFixed(1)+","+py(p.value).toFixed(1)).join(" "),fill:"none",stroke:t.color,"stroke-width":W<400?2:2.6,"stroke-linecap":"round","stroke-linejoin":"round"})}
       for(const p of t.points){
-        const dot=add("circle",{cx:px(p.year),cy:py(p.value),r:3.5,fill:"#fff",stroke:t.color,"stroke-width":2.6});
-        const tooltip=document.createElementNS(ns,"title");tooltip.textContent=(economy(t.code)?.name||t.code)+" · "+p.year+" 年 · "+format(p.value,"gdp");dot.append(tooltip);
+        const dot=add("circle",{cx:px(p.year),cy:py(p.value),r:W<400?2.4:3.25,fill:"#fff",stroke:t.color,"stroke-width":1.8});
+        const tooltip=document.createElementNS(ns,"title");tooltip.textContent=T(economy(t.code).name,economy(t.code).english)+" · "+p.year+T(" 年 · "," · ")+format(p.value,"gdp");dot.append(tooltip);
       }
     }
     host.append(svg);
-    setText("ex-trend-period",loY+"—"+hiY+" 年 · GDP 年增长率 · 世界银行 WDI · 断点表示缺失年份");
+    setText("ex-trend-period",loY+"—"+hiY+T(" 年 · GDP 年增长率 · 世界银行 WDI · 断点表示缺失年份"," · GDP growth · World Bank WDI · Gaps indicate missing years"));
   }
   function downloadCSV(){
-    const headers=["经济体代码","经济体","区域","指标","值","单位","统计年份","来源"];
+    const headers=siteUI.english?["Code","Economy","Region","Indicator","Value","Unit","Year","Source"]:["经济体代码","经济体","区域","指标","值","单位","统计年份","来源"];
     const rows=[headers];
     for(const c of countries){for(const [key,def] of Object.entries(METRICS)){
       const d=datum(c.code,key);
-      rows.push([c.code,c.name,c.region,def.name,numeric(d?.value)?d.value:"",key==="income"?"USD":"%",d?.year||"", "https://api.worldbank.org/v2/country/"+c.code+"/indicator/"+def.code+"?format=json"]);
+      rows.push([c.code,T(c.name,c.english),c.region,T(def.name,metricNames[key]),numeric(d?.value)?d.value:"",key==="income"?"USD":"%",d?.year||"", "https://api.worldbank.org/v2/country/"+c.code+"/indicator/"+def.code+"?format=json"]);
     }}
     const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
     const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
@@ -183,10 +236,21 @@
     byId("ex-share").addEventListener("click",async()=>{
       const url=new URL(window.location.href);url.searchParams.set("economy",selected);
       try{if(!navigator.clipboard?.writeText)throw Error("clipboard unavailable");await navigator.clipboard.writeText(url.toString());setText("ex-share","已复制市场链接 ✓")}
-      catch(_){window.prompt("复制当前市场链接：",url.toString())}
+      catch(_){window.prompt(T("复制当前市场链接：","Copy market link"),url.toString())}
     });
-    window.addEventListener("radar:data",e=>update(e.detail?.snapshot));
+    window.addEventListener("site-language",()=>update(snapshot));
+    byId("to-compare").addEventListener("click",()=>{
+      if(!chosen.has(selected)){
+        if(chosen.size>=5)chosen.delete([...chosen][0]);
+        chosen.add(selected); renderTrend();
+      }
+    });
+    window.addEventListener("radar:data",e=>{loadingSnapshot=false;update(e.detail?.snapshot)});
     window.addEventListener("radar:select",e=>{selected=e.detail?.code||selected;renderRanking();renderMarket()});
+    if(window.ResizeObserver)new ResizeObserver(([entry])=>{
+      const chart=entry.target.querySelector('svg');
+      if(chart&&entry.contentRect.width>=200&&Math.abs(chart.viewBox.baseVal.width-entry.contentRect.width)>=1)drawTrend();
+    }).observe(byId("ex-trend"));
     update({metrics:{}});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
