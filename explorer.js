@@ -14,6 +14,7 @@
   const metricNames={gdp:"GDP growth",inflation:"Inflation",unemployment:"Unemployment",income:"GDP per capita",fdi:"FDI / GDP"};
   const DEFAULT = ["USA","VNM","CHN","HKG"];
   let snapshot = null;
+  const archived=new URLSearchParams(location.search).get('snapshot')==='2026-12-10';
   let loadingSnapshot=true;
   let countries = [];
   let selected = "USA";
@@ -39,7 +40,7 @@
     const dates = all.map(c=>metrics[c]?.gdp?.year).filter(Boolean).map(Number);
     const years = [...new Set(dates)].sort((a,b)=>b-a);
     const collected = snapshot?.collected_at ? new Date(snapshot.collected_at) : null;
-    const capture = collected && !Number.isNaN(collected.valueOf()) ? collected.toLocaleString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}) : "暂无";
+    const capture = collected && !Number.isNaN(collected.valueOf()) ? collected.toISOString().slice(0,10)+" UTC" : T("暂无","Unavailable");
     setText("ex-coverage",covered+"/"+all.length);
     setText("ex-latest-year",years.length?String(years[0]):"—");
     setText("ex-captured",capture);
@@ -123,7 +124,63 @@
     }
     if(chooser){chooser.replaceChildren(new Option("添加对比经济体",""));for(const c of countries){if(!chosen.has(c.code))chooser.add(new Option(c.name,c.code))}chooser.value=""}
   }
+  function restoreComparison(regions){
+    const params=new URLSearchParams(location.search);
+    const items=[...new Set((params.get('compare')||'').split(',').filter(c=>economy(c)))].slice(0,5);
+    if(items.length)chosen=new Set(items);
+    const metric=params.get('metric');
+    if(metric&&Object.hasOwn(METRICS,metric))activeMetric=metric;
+    if(regions.includes(params.get('region')))region=params.get('region');
+    if(params.get('sort')==='asc')order='asc';
+    byId('ex-metric').value=activeMetric;
+    byId('ex-region').value=region;
+    if(order==='asc')setText('ex-sort',T('从低到高 ↑','Lowest first ↑'));
+    byId('ex-sort').setAttribute('aria-pressed',String(order==='asc'));
+    byId('ex-sort').addEventListener('click',()=>{byId('ex-sort').setAttribute('aria-pressed',String(order!=='asc'));});
+  }
+  function shareComparison(e){
+    const link=new URL(location.href);
+    link.search='';link.hash='explorer';
+    if(archived)link.searchParams.set('snapshot','2026-12-10');
+    for(const [key,value] of Object.entries({economy:selected,compare:[...chosen].join(','),metric:activeMetric,region,sort:order}))link.searchParams.set(key,value);
+    siteUI.copyLink(e.currentTarget,link);
+  }
+  function compareGap(){
+    const box=byId('market-gap');
+    const series=Array.from(chosen,code=>({code,values:sparkPoints(code)}));
+    const times=series[0]?.values.map(v=>v.year).reverse()||[];
+    const year=times.find(y=>series.every(s=>s.values.some(v=>v.year===y)));
+    const title=document.createElement('strong'),detail=document.createElement('p');
+    if(loadingSnapshot){
+      title.textContent=T('正在核对年份…','Checking reporting years…');
+    }else if(series.length<2){
+      title.textContent=T('再选一个市场查看增速差','Add one more market to compare growth');
+    }else if(!year){
+      title.textContent=T('没有共同统计年份','No shared reporting year');
+      detail.textContent=T('换一组经济体再试。','Try a different set of economies.');
+    }else{
+      const values=series.map(s=>({code:s.code,n:s.values.find(v=>v.year===year).value})).sort((a,b)=>a.n-b.n);
+      const lo=values[0],hi=values[values.length-1];
+      title.textContent=year+T(' 年 GDP 增速差 · ',' GDP growth spread · ')+(hi.n-lo.n).toFixed(2)+T(' 个百分点',' pp');
+      const fmt=c=>T(economy(c.code).name,economy(c.code).english)+' '+c.n.toFixed(2)+'%';
+      detail.textContent=T('最高 ','High · ')+fmt(hi)+T('　最低 ','   /   Low · ')+fmt(lo);
+    }
+    box.replaceChildren(title);
+    if(detail.textContent)box.append(detail);
+    if(archived){
+      const note=document.createElement('p'),next=document.createElement('a');
+      const link=new URL(location.href);link.searchParams.delete('snapshot');
+      link.searchParams.set('compare',[...chosen].join(','));link.hash='explorer';
+      next.href=link.href;next.style.textDecoration='underline';next.style.color='inherit';
+      next.textContent=T('查看常规数据','Return to regular data');
+      note.append(T('参考快照 · 2026-12-10 UTC · ','Reference snapshot · 2026-12-10 UTC · '),next);box.append(note);
+    }
+    setText('ex-share',T('复制对比链接','Copy comparison link'));
+    setText('market-ask',T('和 Andy 设计验证访谈','Plan interviews with Andy')+' ↗');
+  }
+
   function renderTrend(){
+    compareGap();
     renderLegend();
     drawTrend();
   }
@@ -227,22 +284,19 @@
     const reg=byId("ex-region");
     const codes=[...new Set(countries.map(c=>c.region))].sort();
     for(const code of codes)reg.add(new Option(({ "EAST ASIA":"东亚","SOUTHEAST ASIA":"东南亚","SOUTH ASIA":"南亚","NORTH AMERICA":"北美","SOUTH AMERICA":"南美","EUROPE":"欧洲","MIDDLE EAST":"中东","OCEANIA":"大洋洲"})[code]||code,code));
-    byId("ex-metric").addEventListener("change",e=>{activeMetric=e.target.value;renderRanking()});
+    restoreComparison(codes);
+    byId("ex-metric").addEventListener("change",e=>{activeMetric=e.target.value;renderRanking();compareGap();resultPath.mark("activated")});
     reg.addEventListener("change",e=>{region=e.target.value;showAll=false;renderRanking()});
     byId("ex-sort").addEventListener("click",()=>{order=order==="desc"?"asc":"desc";setText("ex-sort",order==="desc"?"从高到低 ↓":"从低到高 ↑");renderRanking()});
     byId("ex-more").addEventListener("click",()=>{showAll=!showAll;renderRanking()});
-    byId("ex-add-economy").addEventListener("change",e=>{const c=e.target.value;if(c){if(chosen.size>=5)chosen.delete([...chosen][0]);chosen.add(c);renderTrend()}});
+    byId("ex-add-economy").addEventListener("change",e=>{const c=e.target.value;if(c){if(chosen.size>=5)chosen.delete([...chosen][0]);chosen.add(c);renderTrend();resultPath.mark("activated")}});
     byId("ex-download").addEventListener("click",downloadCSV);
-    byId("ex-share").addEventListener("click",async()=>{
-      const url=new URL(window.location.href);url.searchParams.set("economy",selected);
-      try{if(!navigator.clipboard?.writeText)throw Error("clipboard unavailable");await navigator.clipboard.writeText(url.toString());setText("ex-share","已复制市场链接 ✓")}
-      catch(_){window.prompt(T("复制当前市场链接：","Copy market link"),url.toString())}
-    });
+    byId("ex-share").addEventListener("click",shareComparison);
     window.addEventListener("site-language",()=>update(snapshot));
     byId("to-compare").addEventListener("click",()=>{
       if(!chosen.has(selected)){
         if(chosen.size>=5)chosen.delete([...chosen][0]);
-        chosen.add(selected); renderTrend();
+        chosen.add(selected); renderTrend();resultPath.mark("activated");
       }
     });
     window.addEventListener("radar:data",e=>{loadingSnapshot=false;update(e.detail?.snapshot)});
@@ -251,7 +305,10 @@
       const chart=entry.target.querySelector('svg');
       if(chart&&entry.contentRect.width>=200&&Math.abs(chart.viewBox.baseVal.width-entry.contentRect.width)>=1)drawTrend();
     }).observe(byId("ex-trend"));
-    update({metrics:{}});
+    // Data may arrive before the explorer module on a warm or offline load.
+    selected=core.selectedCode||selected;
+    loadingSnapshot=!core.snapshot;
+    update(core.snapshot||{metrics:{}});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();

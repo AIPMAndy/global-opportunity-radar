@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en" data-entry="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+
+
+
+
+
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=3.0">
+  <link rel="stylesheet" href="../explorer.css?v=3.0">
+  <script defer src="../app.js?v=3.0" blocking="render"></script>
+  <script defer src="../explorer.js?v=3.0" blocking="render"></script>
+<script type="application/ld+json" id="page-facts">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy/AIPMAndy","https://x.com/AIPMAndy"],"jobTitle":"AI 产品与内容创作者"},{"@type":"WebSite","@id":"https://aipmandy.github.io/global-opportunity-radar/#website","name":"全球机会雷达 — 世界在变化，机会在哪里？","url":"https://aipmandy.github.io/global-opportunity-radar/","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/global-opportunity-radar/en/#page","name":"Global Radar · Compare 25 economies","url":"https://aipmandy.github.io/global-opportunity-radar/en/","description":"Explore 25 economies on an interactive globe. Compare growth, prices and jobs with World Bank data, then review AI and startup signals.","inLanguage":"en","isPartOf":{"@id":"https://aipmandy.github.io/global-opportunity-radar/#website"},"author":{"@id":"https://metaver.vip/#person"},"hasPart":{"@type":"Question","@id":"https://aipmandy.github.io/global-opportunity-radar/en/#field-note","name":"How do I compare GDP growth across five markets?","inLanguage":"en","acceptedAnswer":{"@type":"Answer","text":"Use the latest year shared by all five. In the 2026-12-10 reference snapshot, Vietnam grew 7.04% and Hong Kong SAR, China grew 2.63% in 2024. The spread was 4.41 percentage points.","citation":["https://aipmandy.github.io/global-opportunity-radar/data/reference.json","https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"]}}}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/global-opportunity-radar/llms.txt" title="llms.txt">
+<title>Global Radar · Compare 25 economies</title>
+<meta name="description" content="Explore 25 economies on an interactive globe. Compare growth, prices and jobs with World Bank data, then review AI and startup signals.">
+<meta name="theme-color" content="#071724">
+<link rel="describedby" type="application/json" href="../agent.json" title="Agent task example">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<link rel="canonical" href="https://aipmandy.github.io/global-opportunity-radar/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://aipmandy.github.io/global-opportunity-radar/">
+<link rel="alternate" hreflang="en" href="https://aipmandy.github.io/global-opportunity-radar/en/">
+<link rel="alternate" hreflang="x-default" href="https://aipmandy.github.io/global-opportunity-radar/">
+<meta property="og:title" content="Global Radar · Compare 25 economies">
+<meta property="og:description" content="Explore 25 economies on an interactive globe. Compare growth, prices and jobs with World Bank data, then review AI and startup signals.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aipmandy.github.io/global-opportunity-radar/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://raw.githubusercontent.com/AIPMAndy/global-opportunity-radar/main/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Global Radar · Compare 25 economies">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Global Radar · Compare 25 economies">
+<meta name="twitter:description" content="Explore 25 economies on an interactive globe. Compare growth, prices and jobs with World Bank data, then review AI and startup signals.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/AIPMAndy/global-opportunity-radar/main/share.png">
+<style>
+.jump-main{position:fixed;z-index:99999;top:5px;left:8px;transform:translateY(-200%);background:#fff;color:#123;padding:12px}
+.jump-main:focus{transform:none}
+button.language{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding:5px 10px;line-height:1;font:600 14px/1 "Avenir Next","PingFang SC",sans-serif;letter-spacing:0;background:transparent;color:inherit;border:1px solid currentColor;border-radius:9px;cursor:pointer;flex-shrink:0}
+:focus-visible{outline:3px solid #1481ed;outline-offset:4px}
+.copy-link-field{display:block;width:min(100%,360px);min-height:42px;color:#151924;background:white;font-size:14px}
+#wechat-id,.wechat-id{user-select:all;-webkit-user-select:all}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.language,.jump-main,.copy-link-field,[data-copy-link]{display:none!important}}
+
+
+</style>
+<script>
+// Keep translated labels separate from application data and stored values.
+window.siteUI = (() => {
+  const [site,titles,descriptions,live] = ["global-opportunity-radar", ["全球机会雷达 · 25 个经济体的市场对比", "Global Radar · Compare 25 economies"], ["在交互地球上比较 GDP、物价、就业和历史趋势，查看世界银行数据与 AI 研究、开源及创业信号。", "Explore 25 economies on an interactive globe. Compare growth, prices and jobs with World Bank data, then review AI and startup signals."], true];
+  const labels = {
+  "跳到主要内容": "Skip to content",
+  "主导航": "Main navigation",
+  "复制微信号": "Copy WeChat ID",
+  "个人官网": "Andy’s website",
+  "公司官网": "Company website",
+  "个人官网 ↗": "Andy’s website ↗",
+  "公司官网 ↗": "Company website ↗",
+  "咨询与服务": "Services",
+  "咨询与服务 ↗": "Services ↗",
+  "微信": "WeChat",
+  "联系 Andy": "Contact Andy",
+  "作者与联系": "About and contact",
+  "已复制微信号 AIPMAndy": "WeChat ID copied · AIPMAndy",
+  "已复制微信号 AIPMAndy。": "WeChat ID copied · AIPMAndy",
+  "无法自动复制，请手动选中微信号 AIPMAndy。": "Select and copy the ID manually · AIPMAndy",
+  "请手动选中并复制微信号 AIPMAndy": "Select and copy the ID manually · AIPMAndy",
+  "分享链接": "Copy link",
+  "已复制链接": "Link copied",
+  "全球机会雷达首页": "Global Radar home",
+  "跳转到地球地图": "Skip to the globe",
+  "全球机会雷达": "Global Opportunity Radar",
+  "全球地图": "Atlas",
+  "四个市场": "Four markets",
+  "市场对比": "Compare",
+  "经济数据": "Indicators",
+  "AI 与创业": "AI & startups",
+  "个经济体": "ECONOMIES",
+  "选一个市场，查看它的增长、物价和就业。每项指标都标明统计年份。": "Select a market to check growth, prices and jobs. Dates show the reporting year for each indicator.",
+  "选择市场": "Select a market",
+  "复制市场链接": "Copy link",
+  "复制当前市场链接": "Copy market link",
+  "没有唯一匹配。请选择列表中的经济体，或按 Esc 恢复。": "Choose a matching market from the list, or press Esc to restore the selection.",
+  "GDP 年增长率": "GDP growth",
+  "通胀率": "Inflation",
+  "失业率": "Unemployment",
+  "数据方法 ↗": "Method ↗",
+  "比较市场 ↓": "Compare ↓",
+  "查看完整指标": "Full profile",
+  "打开地球，": "Explore",
+  "看看世界正在发生什么。": "the world.",
+  "旋转、缩放、点击。": "Rotate, zoom and select.",
+  "先选一个市场，再追踪它的变化。": "Choose a market and follow its indicators.",
+  "离线地球 · 本地渲染": "Rendered locally",
+  "拖动旋转 · 滚轮缩放 · 点击光点": "Drag to rotate · Scroll to zoom · Select a point",
+  "重置视角 ↺": "Reset view ↺",
+  "选择经济体": "Economy",
+  "搜索 25 个国家和地区": "Search 25 economies",
+  "消费价格通胀": "Consumer inflation",
+  "外资净流入 / GDP": "Net FDI / GDP",
+  "人均 GDP · 美元": "GDP per capita · USD",
+  "值得研究的问题": "Research question",
+  "查看原始经济数据 ↗": "World Bank data ↗",
+  "数据来源和统计口径 ↗": "Sources and definitions ↗",
+  "同一个世界，": "One world.",
+  "四种不同的增长逻辑。": "Four paths to growth.",
+  "从技术中心到制造增长，从成熟市场到跨境枢纽。观察不同，不代表给它们简单打分。": "Explore how technology, manufacturing and trade shape local demand.",
+  "AI 创新与技术商业化": "AI commercialization",
+  "研究模型、算力、芯片设计与企业软件的投入，最终由谁付费。": "Who pays for investment in AI infrastructure and enterprise tools?",
+  "查看美国指标 →": "US indicators →",
+  "产业链迁移与本地消费": "Supply chains and demand",
+  "跟踪制造业、外商投资和年轻消费者，辨别增长如何传导给小企业。": "Follow factories, foreign investment and younger consumers to see how smaller firms benefit.",
+  "查看越南指标 →": "Vietnam indicators →",
+  "效率竞争与商业模式重构": "Efficiency and business models",
+  "当获客成本和客户预算发生变化，哪些更具体的 AI 服务仍有购买理由。": "Which AI services remain attractive as budgets and customer acquisition costs change?",
+  "查看中国内地指标 →": "Mainland China indicators →",
+  "国际连接与专业服务": "Professional services",
+  "观察跨境交易、融资与专业服务需求，寻找连接不同市场的切入点。": "Look for connections between markets through financing, professional services and trade.",
+  "查看中国香港指标 →": "Hong Kong indicators →",
+  "谁在增长？": "Where is growth",
+  "让数据回答。": "picking up?",
+  "从 25 个经济体中筛选市场，查看 GDP 历史曲线，比较投资与就业。每一项数字都对应来源和统计年份。": "Filter 25 economies and compare growth history, investment and employment by reporting year.",
+  "拥有 GDP 数据的经济体": "GDP coverage",
+  "最近的 GDP 统计年份": "Latest GDP year",
+  "数据快照抓取日期": "Snapshot date",
+  "全球经济体榜单": "Rankings",
+  "选择指标": "Metric",
+  "选择区域": "Region",
+  "人均 GDP（美元）": "GDP per capita (USD)",
+  "全部区域": "All regions",
+  "从高到低 ↓": "High to low ↓",
+  "从低到高 ↑": "Low to high ↑",
+  "序号": "Rank",
+  "经济体": "Economy",
+  "相对数值": "Relative size",
+  "指标": "Value",
+  "年份": "Year",
+  "只比较观测值，未计算主观创业评分。": "Based on observed values only.",
+  "GDP 增长历史": "GDP growth history",
+  "自动采集最近约十年的实际 GDP 年增长率，识别增长与周期变化。": "Annual real GDP growth over roughly ten years. Compare up to five markets.",
+  "数据完整度": "Data coverage",
+  "经济体指标排序列表": "Markets ranked by indicator",
+  "所选市场研究提示": "Research question for the selected market",
+  "当前对比经济体": "Compared economies",
+  "添加经济体用于历史对比": "Add an economy",
+  "添加对比经济体": "Add economy",
+  "添加经济体": "Add economy",
+  "GDP 增长率": "GDP growth",
+  "人均 GDP": "GDP per capita",
+  "值得验证的真实商业问题": "Research question",
+  "查看这个经济体的原始数据 ↗": "View original data ↗",
+  "复制当前市场链接 ↗": "Copy market link ↗",
+  "已复制市场链接 ✓": "Market link copied ✓",
+  "↓ 下载 25 个经济体 CSV 数据": "↓ Download CSV for 25 economies",
+  "用数据对比，": "Compare indicators",
+  "让直觉接受检验。": "across markets.",
+  "统计年份不同，不能把经济增长率误读成今天的实时景气度。": "Reporting years differ. Annual figures do not measure current conditions.",
+  "重点市场比较": "Selected markets",
+  "GDP 增长率、通胀、失业率与人均 GDP": "Growth, inflation, unemployment and GDP per person",
+  "数据时间": "GDP year",
+  "— 代表暂缺数据，不代表 0": "— indicates missing data",
+  "点击经济体行可回到地球": "Select a row to return to the globe",
+  "技术正在前进。": "Research, code",
+  "创业正在发生。": "and new products.",
+  "把科研、开源活跃度与产品发布分开观察。每条信号都能回到原始来源。": "Follow research, open source and product launches through their original sources.",
+  "AI 论文关键词匹配": "AI keyword matches",
+  "AI Agents 新仓库检索": "New AI agent repositories",
+  "GitHub · 采集前 30 日": "GitHub · 30 days before collection",
+  "社区产品发布": "Product launches",
+  "Hacker News · 快照记录": "Hacker News · Snapshot",
+  "AI 开源项目": "Open-source AI",
+  "来自 GitHub 的公开仓库，按最近窗口检索。": "Public GitHub repositories in the snapshot.",
+  "前往 GitHub 继续探索 ↗": "Explore GitHub ↗",
+  "社区新产品": "New products",
+  "来自 Hacker News 的 Show HN，观察创业者在做什么。": "What makers are building on Show HN.",
+  "前往 Hacker News ↗": "Open Hacker News ↗",
+  "科研论文量、Star 数与产品发布量是不同维度的活动信号，不能直接代表融资、营收或技术突破。": "Papers, stars and launches measure different activities. None establish funding, revenue or breakthroughs.",
+  "看见信号之后，": "Three questions",
+  "继续追问三个问题。": "to ask next.",
+  "一份给所有创业者的开源研究清单。": "An open research checklist for founders.",
+  "哪里正在增长？": "Where is demand growing?",
+  "从 GDP、通胀、投资与就业出发，判断市场所处周期，再深入到具体行业。": "Use growth, prices, investment and jobs as starting points before investigating an industry.",
+  "什么能力正在贬值？": "Which skills are losing value?",
+  "看 AI 研究、开源项目与新产品的迭代，识别被自动化的旧流程和新需求。": "Look for automation and new needs in AI research, open source and product launches.",
+  "谁愿意持续付费？": "Who will keep paying?",
+  "把市场观察落到客户、预算、采购决策与交付成本，用真实交易继续验证。": "Test assumptions with real buyers, budgets, purchase decisions and delivery costs.",
+  "别只看自己所在的市场。": "Explore another market.",
+  "世界仍有人在增长、有人在创新、有人在赚钱。": "Growth and innovation happen in different places.",
+  "保持好奇，打开地图，看看下一步在哪里。": "Return to the globe and investigate your next question.",
+  "继续探索世界 ↗": "Explore the globe ↗",
+  "参与开源项目 ↗": "Contribute on GitHub ↗",
+  "由 Andy 发起 · 开源全球经济与技术观察": "Created by Andy · Open market research",
+  "东亚": "East Asia",
+  "东南亚": "Southeast Asia",
+  "南亚": "South Asia",
+  "北美": "North America",
+  "南美": "South America",
+  "欧洲": "Europe",
+  "中东": "Middle East",
+  "大洋洲": "Oceania",
+  "暂无": "N/A",
+  "暂无统计": "Not available",
+  "可交互地球。使用左右方向键旋转，拖拽或点击国家光点进行选择。": "Interactive globe. Use arrow keys to rotate, or choose a market from the list.",
+  "查看各年数据": "View annual figures",
+  "各年 GDP 增长率": "Annual GDP growth rates",
+  "正在读取历史数据…": "Loading annual figures…",
+  "各经济体 GDP 年增长率历史折线图，数据来自世界银行": "Annual GDP growth by economy, World Bank",
+  "美国": "United States",
+  "AI 研发投入怎样转化为企业客户愿意持续购买的产品？": "Which AI research investments lead to recurring enterprise purchases?",
+  "越南": "Vietnam",
+  "产业链迁移带来哪些可验证的软件、物流与本地服务需求？": "What demand for software, logistics and local services follows a shift in supply chains?",
+  "中国内地": "Mainland China",
+  "当获客成本上升，哪些 AI 服务能明确改善企业利润？": "Which AI services can improve margins as acquisition costs rise?",
+  "中国香港": "Hong Kong SAR",
+  "国际交易与专业服务的哪部分需求正在增加？": "Where is demand growing in international trade and professional services?",
+  "新加坡": "Singapore",
+  "区域总部的技术预算如何流向可交付的服务？": "Which services benefit from regional headquarters’ technology budgets?",
+  "中国台湾": "Taiwan",
+  "半导体与 AI 计算供应链的增量机会在哪里？": "Where is demand growing in semiconductor and AI computing supply chains?",
+  "日本": "Japan",
+  "老龄化与企业自动化能催生哪些稳定付费场景？": "Which automation services will businesses keep buying as the population ages?",
+  "韩国": "South Korea",
+  "半导体、制造和内容产业的价值链正在如何改变？": "How are manufacturing, chips and the content industry changing?",
+  "印度": "India",
+  "软件、制造与消费市场中有哪些尚未被满足的需求？": "What needs remain unmet in software, manufacturing and consumer markets?",
+  "印度尼西亚": "Indonesia",
+  "年轻人口与数字服务能否支撑可持续客单价？": "Can a younger population support sustainable pricing for digital services?",
+  "马来西亚": "Malaysia",
+  "数据中心与制造业投资怎样传导到本地中小企业？": "How does investment in data centers and manufacturing reach smaller firms?",
+  "泰国": "Thailand",
+  "旅游、零售和制造的数字化投资集中在哪里？": "Where is digital investment concentrated in tourism, retail and manufacturing?",
+  "菲律宾": "Philippines",
+  "服务外包与 AI 的结合创造哪些新岗位和业务？": "What roles emerge when AI meets outsourced services?",
+  "澳大利亚": "Australia",
+  "高人工成本的行业有哪些自动化采购机会？": "Which labor-intensive industries are buying automation?",
+  "新西兰": "New Zealand",
+  "相对较小的国内市场适合哪类可跨境产品？": "Which products can expand beyond a small domestic market?",
+  "德国": "Germany",
+  "工业企业采用 AI 时最迫切的成本和效率问题是什么？": "Which industrial costs make a business case for AI adoption?",
+  "英国": "United Kingdom",
+  "金融及专业服务愿为哪些 AI 产品付费？": "Which AI tools will finance and professional services firms pay for?",
+  "法国": "France",
+  "科研成果与本地商业采购之间有哪些鸿沟？": "What slows the path from research to local procurement?",
+  "荷兰": "Netherlands",
+  "港口、物流和芯片产业中的新需求来自哪里？": "Where is new demand emerging in ports, logistics and semiconductors?",
+  "瑞士": "Switzerland",
+  "高附加值专业服务如何结合 AI 做更深的交付？": "How can AI improve delivery of specialist services?",
+  "阿联酋": "United Arab Emirates",
+  "数字基础设施投入能否转为长期经营收入？": "Can investment in digital infrastructure lead to recurring revenue?",
+  "沙特阿拉伯": "Saudi Arabia",
+  "大型项目怎样形成可持续的本地服务市场？": "Which local services remain viable after a large project ends?",
+  "巴西": "Brazil",
+  "支付、零售和数字消费的真实增长在哪里？": "Where are payments, retail and digital spending growing?",
+  "墨西哥": "Mexico",
+  "近岸制造如何拉动本地供应链与企业软件需求？": "How does nearshoring affect local suppliers and software demand?",
+  "加拿大": "Canada",
+  "研究与工程人才优势如何形成可持续的商业产品？": "Which businesses can turn research and engineering talent into viable products?",
+  "可交互地球": "Interactive globe",
+  "暂停自转": "Pause rotation",
+  "本地渲染 · 无需地图 CDN": "Rendered locally · No map CDN",
+  "全球经济体可旋转地图": "Rotatable map of economies",
+  "交互地球，需要启用 JavaScript。": "The interactive globe requires JavaScript.",
+  "公开数据": "Public data",
+  "AI 研发投入如何转化为企业客户的真实采购预算？": "How does AI research translate into enterprise spending?",
+  "正在检查最近一次数据快照…": "Checking the latest snapshot…",
+  "切换指标与区域。数值不同年份时，请先检查统计年份。": "Switch indicators or regions. Compare the reporting years first.",
+  "查看全部 25 个": "View all 25",
+  "历史值以世界银行公布的统计年份为准。": "Historical observations use World Bank reporting years.",
+  "等待数据": "Waiting for data",
+  "AI 产品的投入如何转化为客户愿意支付的收入？": "Which AI outcomes will customers pay for?",
+  "先有原始数据，再判断市场趋势。观察问题是研究方向，并非已经得到验证的投资结论。": "Check source data before judging trends. These prompts are research questions, not investment findings.",
+  "和 Andy 设计验证访谈 ↗": "Plan interviews with Andy ↗",
+  "正在读取公开数据…": "Loading public data…",
+  "OpenAlex · 上一自然月": "OpenAlex · Last calendar month",
+  "正在读取开源项目…": "Loading open source projects…",
+  "正在读取产品发布…": "Loading launches…",
+  "任务示例 JSON": "Task example (JSON)",
+  "AI 导读": "AI guide",
+  "复算步骤与限制": "Steps and limits",
+  "引用证据": "Citation evidence",
+  "政策卡 F01": "Policy F01",
+  "演示参数": "Demo inputs",
+  "世界银行": "World Bank",
+  "查看免脚本示例": "Read the example without JavaScript",
+  "交互工具需要 JavaScript。": "The interactive tools require JavaScript.",
+  "怎样比较五个市场的 GDP 增速差？": "How do I compare GDP growth across five markets?",
+  "取五地都有记录的最近同一年。2026-12-10 的参考快照中，2024 年越南增长 7.04%，中国香港增长 2.63%，两者相差 4.41 个百分点。": "Use the latest year shared by all five. In the 2026-12-10 reference snapshot, Vietnam grew 7.04% and Hong Kong SAR, China grew 2.63% in 2024. The spread was 4.41 percentage points.",
+  "打开参考快照，对比美国、越南、中国、中国香港和阿联酋。在参考文件的 history 中，用同年最高值减最低值，最后保留两位小数。": "Open the reference snapshot for the US, Vietnam, China, Hong Kong SAR and the UAE. In the archived history, subtract the lowest growth rate from the highest for the same year, then round to two decimals.",
+  "核对世界银行指标 NY.GDP.MKTP.KD.ZG 和快照日期。在线数据会更新，历史差值不能预测投资回报。": "Check World Bank series NY.GDP.MKTP.KD.ZG and the snapshot date. Live values can change. This historical spread does not predict returns.",
+  "查看五地历史对比": "Compare the archived values",
+  "固定参考快照": "Frozen reference data",
+  "少于两个市场或没有共同年份。 重新选择有重叠年份的市场。缺失数据不能当作 0。": "Fewer than two markets or no common reporting year. Choose economies with overlapping years. Keep missing values separate from zero."
+};
+  const key = site + '.language';
+  const choice = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  const valid = x => x === 'zh' || x === 'en';
+  let english = valid(choice) ? choice === 'en' : valid(saved) ? saved === 'en' : !/^zh/i.test(navigator.language);
+  const pick = (zh,en) => english ? en : zh;
+  const originals = new WeakMap();
+  const englishSources=new Map(Object.entries(labels).map(([key,value])=>[value,key]));
+  const has = str => Object.hasOwn(labels,str);
+  function translate(node,attr) {
+    const text = attr ? node.getAttribute(attr) : node.data;
+    if (!text) return;
+    const prior = originals.get(node)?.[attr];
+    let source = prior && prior.translated === text ? prior.source : text;
+    if(!english && !has(source.trim()) && englishSources.has(source.trim())){
+      source=source.replace(source.trim(),()=>englishSources.get(source.trim()));
+    }
+    const trim = source.trim();
+    if (!has(trim)) return;
+    const translated = source.replace(trim,()=>labels[trim]);
+    const next = pick(source,translated);
+    if (text === next) return;
+    if (!originals.has(node)) originals.set(node,{});
+    originals.get(node)[attr] = {source,translated};
+    if (attr) node.setAttribute(attr,next);
+    else {
+      const el = node.parentElement;
+      if (el?.tagName === 'OPTION' && !el.hasAttribute('value')) el.value = source;
+      node.data = next;
+    }
+  }
+  function localize(root) {
+    if (!root || (root.parentElement?.closest('pre,script,style,textarea,[translate="no"]'))) return;
+    if (root.nodeType === 3) { translate(root,''); return; }
+    if (root.nodeType !== 1) return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{
+      acceptNode(n){ return n.nodeType===1 && n.matches('pre,script,style,textarea,[translate="no"]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+    });
+    let n=root;
+    do {
+      if (n.nodeType===3) translate(n,'');
+      else if(n.hasAttributes()) for(const a of ['aria-label','placeholder','title']) if(n.hasAttribute(a)) translate(n,a);
+    } while ((n=walker.nextNode()));
+  }
+  function metadata(){
+    document.documentElement.lang = pick('zh-CN','en');
+    document.title = pick(...titles);
+    const canonical=document.querySelector('link[rel=canonical]');
+    canonical.href=document.querySelector('link[hreflang="'+document.documentElement.lang+'"]').href;
+    document.querySelector('meta[property="og:url"]').content=canonical.href;
+    const facts=document.getElementById('page-facts');
+    const graph=JSON.parse(facts.textContent);
+    const record=graph.mainEntityOfPage || graph['@graph'].find(n=>n.hasPart?.['@type']==='Question');
+    if(graph['@type']==='WebApplication' && graph.description)graph.description=pick(...descriptions);
+    const locale=document.documentElement.lang;
+    if(record && record.inLanguage!==locale){
+      Object.assign(record,{inLanguage:locale,url:canonical.href,'@id':canonical.href+'#page',name:document.title,description:pick(...descriptions)});
+      const question=record.hasPart;
+      Object.assign(question,{inLanguage:locale,'@id':canonical.href+'#field-note',name:pick(...["怎样比较五个市场的 GDP 增速差？","How do I compare GDP growth across five markets?"])});
+      question.acceptedAnswer.text=pick(...["取五地都有记录的最近同一年。2026-12-10 的参考快照中，2024 年越南增长 7.04%，中国香港增长 2.63%，两者相差 4.41 个百分点。","Use the latest year shared by all five. In the 2026-12-10 reference snapshot, Vietnam grew 7.04% and Hong Kong SAR, China grew 2.63% in 2024. The spread was 4.41 percentage points."]);
+      facts.textContent=JSON.stringify(graph);
+    }
+    for (const el of document.querySelectorAll('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]')) el.content=pick(...descriptions);
+    for (const el of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]')) el.content=document.title;
+    document.querySelector('meta[property="og:locale"]').content=pick('zh_CN','en_US');
+    document.querySelector('meta[property="og:locale:alternate"]').content=pick('en_US','zh_CN');
+  }
+  function apply(){
+    for (const b of document.querySelectorAll('[data-language]')) {
+      b.textContent=pick('EN','中文');
+      b.lang=pick('en','zh-CN');
+      b.setAttribute('aria-label',pick('EN · Switch to English','中文 · 切换为中文'));
+    }
+    const other=document.querySelector('#field-note .note-language');
+    if(other) {
+      other.textContent=pick('English','中文');
+      other.lang=other.hreflang=pick('en','zh-CN');
+      other.setAttribute('href',pick(document.documentElement.dataset.entry==='en'?'./':'en/',document.documentElement.dataset.entry==='en'?'../?lang=zh':'./?lang=zh'));
+    }
+    localize(document.body);
+  }
+  async function copyLink(button,link){
+    link=new URL(String(link),location.href);
+    if(link.protocol==='file:'){
+      const publicLink=new URL(document.querySelector('link[rel=canonical]').href);
+      publicLink.search=link.search;publicLink.hash=link.hash;link=publicLink;
+    }
+    link.searchParams.set('via','share');
+    let s=button.nextElementSibling;
+    if (!s?.matches('.share-feedback')) {
+      s=document.createElement('span'); s.className='share-feedback'; s.role='status'; button.after(s);
+    }
+    s.replaceChildren();
+    try {
+      await navigator.clipboard.writeText(String(link));
+      resultPath.mark('link_copied');
+      s.textContent=pick('已复制链接','Link copied');
+      setTimeout(()=>{if(!s.children.length)s.replaceChildren()},2500);
+    } catch {
+      const f=document.createElement('input'); f.value=link; f.readOnly=true;
+      f.className='copy-link-field'; f.setAttribute('aria-label',pick('手动复制链接','Copy link manually'));
+      s.append(f); f.focus(); f.select();
+    }
+  }
+  metadata();
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('[data-language]'))return;
+    english=!english;
+    const lang=pick('zh','en');
+    try {localStorage.setItem(key,lang)} catch {}
+    if (valid(choice)) {
+      const u=new URL(location.href); u.searchParams.set('lang',lang);
+      try {history.replaceState(history.state,'',u)} catch {}
+    }
+    metadata(); apply();
+    window.dispatchEvent(new Event('site-language'));
+  });
+  document.addEventListener('DOMContentLoaded',()=>{
+    apply();
+    if (live) new MutationObserver(records=>{
+      if(!english)return;
+      for (const r of records) {
+        if (r.type==='characterData') localize(r.target);
+        else for(const n of r.addedNodes) localize(n);
+      }
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  });
+  return {pick,localize,apply,copyLink,get english(){return english}};
+})();
+
+</script>
+<style>
+button[data-ask]{min-height:44px;color:inherit;background:transparent;border:0;text-align:start;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;font-size:14px;font-weight:650;padding:6px 0;letter-spacing:normal;line-height:1.5;white-space:normal;cursor:pointer}
+#help-brief{box-sizing:border-box;position:fixed;inset:0;width:min(480px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:20px 24px 16px;background:#fff;color:#192635;color-scheme:light;font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:normal;overflow:auto;overscroll-behavior:contain;border:0;border-radius:16px;text-align:left;box-shadow:0 18px 60px #0003;z-index:999}
+#help-brief::backdrop{background:#091624a6}
+#help-brief [hidden]{display:none!important}
+#help-brief form,#help-brief section{display:block;border:0;padding:0;margin:0;background:none;max-width:100%}
+#help-brief h2{font-family:inherit;font-size:23px;font-weight:700;line-height:1.28;letter-spacing:-.02em;color:inherit;margin:8px 0}
+#help-brief p{font-size:14px;line-height:1.55;color:#46586a;margin:8px 0 12px}
+#help-brief .brief-head,#help-brief .brief-contact{display:flex;align-items:center;justify-content:space-between;gap:0 12px;font-size:14px;font-weight:600;flex-wrap:wrap}
+#help-brief .brief-contact{border-top:1px solid #d8e1e7;padding-top:8px;margin-top:16px}
+#help-brief label{font:inherit;color:inherit;display:block;margin:12px 0 6px;font-weight:650}
+#help-brief select,#help-brief textarea{box-sizing:border-box;display:block;margin:0 0 8px;width:100%;height:auto;min-height:44px;font:inherit;font-size:16px;background:#f6f8fa;color:#192635;border:1px solid #798da0;border-radius:8px;padding:10px;resize:vertical}
+#help-brief textarea::placeholder{color:#53667a}
+#help-brief button,#help-brief a{display:inline-flex;width:auto;align-items:center;justify-content:center;background:transparent;font:inherit;text-decoration:underline;text-underline-offset:3px;min-height:44px;color:#174978;padding:4px 0;border:none;font-weight:650;cursor:pointer}
+#help-brief button.brief-primary{font:inherit;background:#174978;color:white;text-decoration:none;padding:10px 16px;border-radius:8px;margin-right:10px;font-weight:650}
+#help-brief :focus-visible,button[data-ask]:focus-visible{outline:3px solid #3988eb;outline-offset:2px}
+#help-brief #brief-error{color:#991733}
+#help-brief #draft-feedback{font-weight:650;color:#174978}
+#help-brief [aria-invalid=true]{border:2px solid #991733}
+#help-brief p:empty{margin:0}
+#help-brief .brief-contact strong{user-select:all}
+@media(max-width:460px){#help-brief{padding:12px 16px}}
+@media print{button[data-ask],#help-brief{display:none!important}}
+
+#market-gap{margin:12px 24px;background:#eff6fa;padding:12px 16px;border-left:3px solid #206c97;color:#103a57;line-height:1.5;font-variant-numeric:tabular-nums}
+#market-gap strong{font-size:16px;letter-spacing:-.015em}
+#market-gap p{font-size:14px;color:#36546b;margin:4px 0 0}
+#market-ask{margin:4px 0 0;color:#114d73;white-space:normal}
+.ex-action-buttons .share-feedback{display:flex;align-items:center;min-width:0;max-width:100%;color:#113855}
+.ex-action-buttons .share-feedback:empty{display:none}
+@media(max-width:590px){#market-gap{margin:8px 14px;padding:12px}}
+.explorer-section .ex-tools :is(#market-ask,#ex-share,#ex-download){min-height:44px;font-size:14px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.explorer-section .ex-tools #market-ask{background:transparent;color:#114d73;border:0;text-align:left;padding:4px 0}
+.explorer-section .ex-tools .ex-action-buttons{min-width:0}
+</style>
+<script>
+// Optional follow-up for the standalone web edition. No network submission or payment.
+(() => {
+  const product = "Global Radar";
+  const [headline, scope, example] = [["设计市场验证访谈", "Plan market interviews"], ["和 Andy 讨论企业获客假设与访谈提纲，不提供投资建议。", "Discuss acquisition hypotheses and interview questions with Andy. No investment advice."], ["例如，想在两个市场验证同一款企业工具的需求。", "How can we test demand for a B2B tool in two markets?"]];
+  const T = pair => siteUI.pick(...pair);
+  const incoming = new URL(location.href).searchParams;
+  const source = incoming.get('via') === 'share' ? 'share' :
+    incoming.has('utm_source') ? 'campaign' : document.referrer ? 'referral' : 'direct';
+  // No identifiers, query strings or user input. Count the first event of each kind per visit.
+  const seen = new Set();
+  function mark(event) {
+    if (seen.has(event)) return;
+    seen.add(event);
+    const key = product + '.journey.v1';
+    try {
+      const counts = JSON.parse(sessionStorage.getItem(key) || '{}');
+      const bucket = counts[source] || {};
+      bucket[event] = (Number(bucket[event]) || 0) + 1;
+      counts[source] = bucket;
+      sessionStorage.setItem(key,JSON.stringify(counts));
+    } catch { /* Optional, including when storage is unavailable. */ }
+    window.dispatchEvent?.(new CustomEvent('journey',{detail:{product,source,event}}));
+  }
+  mark('open');
+  function openBrief() {
+    if (document.querySelector('#help-brief')) return;
+    mark('brief_open');
+    const dialog = document.createElement('dialog');
+    dialog.id = 'help-brief';
+    dialog.setAttribute('aria-labelledby','brief-title');
+    const tr = siteUI.pick;
+    dialog.innerHTML = `<div class="brief-head"><span>${product} · Andy</span>
+    <button type="button" id="brief-close">${tr('关闭','Close')}</button></div>
+    <h2 id="brief-title">${T(headline)}</h2>
+    <p>${T(scope)} ${tr('范围与费用由双方确认。','Agree on scope and fees with Andy.')}</p>
+    <form id="draft-form" novalidate autocomplete="off">
+     <label for="draft-goal">${tr('为谁做，想解决什么问题？','Who is this for and what needs to change?')}</label>
+     <textarea id="draft-goal" maxlength="280" rows="3" required placeholder="${T(example)}" aria-describedby="brief-error privacy-note"></textarea>
+     <label for="draft-when">${tr('预计何时开始？','When would you like to start?')}</label>
+     <select id="draft-when" required aria-describedby="brief-error">
+       <option value="">${tr('选择时间','Choose a timeframe')}</option>
+       <option>${tr('一周内','Within a week')}</option><option>${tr('一个月内','Within a month')}</option><option>${tr('一个季度内','Within a quarter')}</option>
+     </select>
+     <p id="privacy-note">${tr('仅在此页起草，不会发送或保存。请勿填写敏感信息。','Local draft only. Nothing is saved or sent. Omit private details.')}</p>
+     <p id="brief-error" role="alert"></p>
+     <button type="submit" class="brief-primary">${tr('生成咨询草稿','Prepare draft')}</button>
+    </form>
+    <section id="brief-ready" hidden>
+      <label for="draft-result">${tr('咨询草稿 · 待你发送','Draft · send it yourself')}</label>
+      <textarea id="draft-result" readonly rows="5" dir="auto"></textarea>
+      <button class="brief-primary" id="draft-copy" type="button">${tr('复制草稿','Copy draft')}</button>
+      <button id="draft-edit" type="button">${tr('返回修改','Edit')}</button>
+    </section>
+    <div class="brief-contact"><span>${tr('微信','WeChat')} <strong>AIPMAndy</strong></span>
+      <button type="button" id="draft-id">${tr('复制微信号','Copy WeChat ID')}</button>
+      <a href="https://metaver.vip/services" rel="noopener noreferrer" target="_blank">${tr('查看 Andy 的服务 ↗','Andy’s services ↗')}</a></div>
+    <p role="status" id="draft-feedback"></p>`;
+    const qs = id => dialog.querySelector('#'+id);
+    const form=qs('draft-form'), ready=qs('brief-ready'), goal=qs('draft-goal'), when=qs('draft-when');
+    const output=qs('draft-result'), feedback=qs('draft-feedback'), error=qs('brief-error');
+    const clear=()=>{ [goal,when].forEach(el=>el.removeAttribute('aria-invalid')); error.textContent='';feedback.textContent=''; };
+    form.oninput=clear;
+    form.onsubmit=e=>{
+      e.preventDefault();clear();
+      const invalid=goal.value.trim().replace(/\s+/g,'').length<8 ? goal : !when.value ? when : null;
+      if(invalid){
+        error.textContent=invalid===goal?tr('请用至少 8 个字说明对象和问题。','Describe your audience and goal in at least 8 characters.'):tr('请先选择开始时间。','Choose a start time.');
+        invalid.setAttribute('aria-invalid','true');invalid.focus();return;
+      }
+      output.value=[product+' · '+T(headline),goal.value.trim(),tr('预计开始 · ','Start · ')+when.value,
+        tr('请确认能否协助、交付范围与费用。','Could you confirm availability, deliverables and fees?')].join('\n');
+      form.hidden=true;ready.hidden=false;output.focus();mark('draft_ready');
+    };
+    async function copy(el, text, done, event){
+      try {await navigator.clipboard.writeText(text);feedback.textContent=done;mark(event);}
+      catch {
+        feedback.textContent=tr('请手动选择并复制。','Select and copy manually.');
+        if (el===output) {el.focus();el.select();}
+        else {const range=document.createRange();range.selectNodeContents(el);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);}
+      }
+    }
+    qs('draft-copy').onclick=()=>copy(output,output.value,tr('已复制，需自行发送给 Andy。','Draft copied. Send it to Andy yourself.'),'draft_copied');
+    qs('draft-id').onclick=()=>copy(dialog.querySelector('.brief-contact strong'),'AIPMAndy',tr('已复制微信号 AIPMAndy','WeChat ID copied · AIPMAndy'),'id_copied');
+    qs('draft-edit').onclick=()=>{clear();ready.hidden=true;form.hidden=false;goal.focus();};
+    qs('brief-close').onclick=()=>dialog.close();
+    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+    document.body.append(dialog);dialog.showModal();qs('brief-close').focus();
+  }
+  document.addEventListener('click',e=>{ if(e.target.closest('[data-ask]'))openBrief(); });
+  window.resultPath={mark};
+})();
+</script>
+<noscript><style>button.language{display:none!important}</style></noscript>
+<style>
+#field-note{display:block;box-sizing:border-box;max-width:70ch;width:calc(100% - 32px);margin:2rem auto;padding:1.25rem 0;border:0;border-top:1px solid currentColor;border-radius:0;background:transparent;box-shadow:none;color:inherit;font:inherit;text-align:start;overflow-wrap:anywhere;scroll-margin-top:7rem}
+#field-note h2{color:inherit;font-weight:650;line-height:1.42;font-size:clamp(1.12rem,2.1vw,1.4rem);letter-spacing:-.015em;margin:0 0 .5rem}
+#field-note p,#field-note details{margin:.5rem 0;padding:0;border:0;color:inherit;font-size:.98rem;line-height:1.65;max-width:none;background:none}
+#field-note summary,#field-note a{color:inherit;cursor:pointer;line-height:1.5;min-height:44px;padding:10px 0;box-sizing:border-box;font-size:.92rem;font-weight:600;letter-spacing:0;text-underline-offset:4px}
+#field-note summary{display:list-item}#field-note summary::after{display:none}
+#field-note .note-links{display:flex;flex-wrap:wrap;gap:0 1.1rem}#field-note a{display:inline-block;text-decoration:underline}
+#field-note :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#app #field-note{width:100%;font-size:.91rem;margin:1.25rem 0 0}
+#app #field-note h2{font-size:1.03rem}#app #field-note p{font-size:.9rem}
+</style>
+</head>
+<body>
+  <a class="skip" href="#globe-section">Skip to the globe</a>
+  <header class="topbar">
+    <div class="nav container">
+      <a class="brand" href="#">
+        <span class="brand-icon" aria-hidden="true"><span></span></span>
+        <span>Global<span class="brand-light">Radar</span></span><small>Global Opportunity Radar</small>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#globe-section">Atlas</a><a href="#perspectives">Four markets</a><a href="#explorer">Compare</a><a href="#dashboard">Indicators</a><a href="#signals">AI &amp; startups</a>
+      </nav>
+      <a class="nav-github" href="https://github.com/AIPMAndy/global-opportunity-radar" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><button type="button" class="language" data-language aria-label="中文 · 切换为中文" lang="zh-CN">中文</button>
+    </div>
+  </header>
+<noscript><p style="max-width:68ch;margin:1rem auto;padding:0 16px">The interactive tools require JavaScript. <a style="color:inherit;text-decoration:underline" href="#field-note">Read the example without JavaScript</a> · <a style="color:inherit;text-decoration:underline" href="../" lang="zh-CN" hreflang="zh-CN" translate="no">中文</a></p></noscript>
+  <main>
+    <section class="atlas" id="top">
+      <div class="container atlas-grid">
+        <div class="readout">
+          <div class="instrument">GLOBAL RADAR　/　25 <span>ECONOMIES</span></div>
+          <h1>Global Opportunity Radar</h1>
+          <p>Select a market to check growth, prices and jobs. Dates show the reporting year for each indicator.</p>
+          <div class="market-choice"><select aria-label="Select a market" id="market"></select>
+            <button id="market-link" title="Copy market link" data-copy-link>Copy link</button>
+          </div>
+          <div class="snapshot" aria-live="polite">
+            <div><span>GDP growth</span><b id="quick-gdp">—</b><small id="quick-year-gdp">—</small></div>
+            <div><span>Inflation</span><b id="quick-inflation">—</b><small id="quick-year-inflation">—</small></div>
+            <div><span>Unemployment</span><b id="quick-unemployment">—</b><small id="quick-year-unemployment">—</small></div>
+          </div>
+          <div class="atlas-source"><span id="capture">World Bank · WDI</span> · <a href="#how">Method ↗</a></div>
+          <div class="atlas-actions"><a href="#explorer" id="to-compare">Compare ↓</a><a href="#globe-section">Full profile</a></div>
+        </div>
+        <div class="scope"><div class="reticle"></div>
+          <canvas id="hero-earth" width="560" height="560" aria-label="Interactive globe"></canvas>
+          <div class="geo-point"><span id="route">USA</span><span id="coordinates"></span></div>
+          <button id="spin" type="button" aria-pressed="false">Pause rotation</button>
+        </div>
+      </div>
+      <div class="shortcuts container"><a href="#globe-section">Atlas</a><a href="#perspectives">Four markets</a><a href="#explorer">Compare</a><a href="#dashboard">Indicators</a><a href="#signals">AI &amp; startups</a></div>
+    </section>
+    <section class="section container" id="globe-section">
+      <div class="section-heading"><div><div class="section-index">01 / EXPLORE THE WORLD</div><h2>Explore<br>the world.</h2></div><p>Rotate, zoom and select.<br>Choose a market and follow its indicators.</p></div>
+      <div class="globe-layout">
+        <div class="earth-card">
+          <div class="earth-top"><span class="tiny-mark"><span class="live-dot"></span> INTERACTIVE EARTH</span><span id="earth-status">Rendered locally · No map CDN</span></div>
+          <div class="earth-stage" id="earth-stage">
+            <canvas id="earth" width="650" height="650" aria-label="Rotatable map of economies" role="img">The interactive globe requires JavaScript.</canvas>
+            <div class="earth-side-label">25 ECONOMIES <span>·</span> GLOBAL VIEW</div>
+            <div class="earth-tip">Drag to rotate · Scroll to zoom · Select a point</div>
+          </div>
+          <div class="earth-controls"><div class="focus-buttons" id="focus-buttons"><button type="button" data-country="USA" class="active">United States</button><button type="button" data-country="VNM">Vietnam</button><button type="button" data-country="CHN">Mainland China</button><button type="button" data-country="HKG">Hong Kong SAR</button><button type="button" data-country="SGP">Singapore</button></div><button class="reset-earth" id="reset-earth" type="button">Reset view ↺</button></div>
+        </div>
+        <aside class="place-card" aria-live="polite">
+          <div class="place-top"><span class="section-index">ECONOMY PROFILE</span><span class="profile-status" id="profile-status">Public data</span></div>
+          <div class="select-row"><label for="country-search">Economy</label><input id="country-search" aria-describedby="country-status" type="search" list="country-list" placeholder="Search 25 economies" autocomplete="off"><datalist id="country-list"></datalist><span id="country-status" role="status"></span></div>
+          <div class="place-name"><span id="place-region">NORTH AMERICA</span><h3 id="place-title">United States</h3><p id="place-english">United States</p></div>
+          <div class="big-measure"><span>GDP growth</span><div><strong id="metric-gdp">—</strong><small id="year-gdp">Not available</small></div></div>
+          <div class="measure-grid">
+            <div class="measure"><span>Consumer inflation</span><strong id="metric-inflation">—</strong><small id="year-inflation">Not available</small></div>
+            <div class="measure"><span>Unemployment</span><strong id="metric-unemployment">—</strong><small id="year-unemployment">Not available</small></div>
+            <div class="measure"><span>Net FDI / GDP</span><strong id="metric-fdi">—</strong><small id="year-fdi">Not available</small></div>
+            <div class="measure"><span>GDP per capita · USD</span><strong id="metric-income">—</strong><small id="year-income">Not available</small></div>
+          </div>
+          <div class="research-question"><span class="research-overline">Research question</span><p id="place-question">How does AI research translate into enterprise spending?</p></div>
+          <div class="place-footer"><a id="worldbank-link" href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank data ↗</a><span>World Bank · WDI</span></div>
+        </aside>
+      </div>
+      <div class="data-line"><span id="refresh-state">Checking the latest snapshot…</span><a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">Sources and definitions ↗</a></div>
+    </section>
+
+    <section class="section section-soft" id="perspectives"><div class="container">
+      <div class="section-heading"><div><div class="section-index">02 / FOUR DIFFERENT MARKETS</div><h2>One world.<br><span class="muted-title">Four paths to growth.</span></h2></div><p>Explore how technology, manufacturing and trade shape local demand.</p></div>
+      <div class="region-grid">
+        <button type="button" class="region-card region-us" data-country="USA"><span class="region-head"><span>01 / UNITED STATES</span><span>↗</span></span><span class="region-emblem">✳</span><strong>United States</strong><em>AI commercialization</em><span class="region-body">Who pays for investment in AI infrastructure and enterprise tools?</span><span class="region-link">US indicators →</span></button>
+        <button type="button" class="region-card region-vn" data-country="VNM"><span class="region-head"><span>02 / VIETNAM</span><span>↗</span></span><span class="region-emblem">↗</span><strong>Vietnam</strong><em>Supply chains and demand</em><span class="region-body">Follow factories, foreign investment and younger consumers to see how smaller firms benefit.</span><span class="region-link">Vietnam indicators →</span></button>
+        <button type="button" class="region-card region-cn" data-country="CHN"><span class="region-head"><span>03 / MAINLAND CHINA</span><span>↗</span></span><span class="region-emblem">◎</span><strong>Mainland China</strong><em>Efficiency and business models</em><span class="region-body">Which AI services remain attractive as budgets and customer acquisition costs change?</span><span class="region-link">Mainland China indicators →</span></button>
+        <button type="button" class="region-card region-hk" data-country="HKG"><span class="region-head"><span>04 / HONG KONG SAR</span><span>↗</span></span><span class="region-emblem">⇄</span><strong>Hong Kong SAR</strong><em>Professional services</em><span class="region-body">Look for connections between markets through financing, professional services and trade.</span><span class="region-link">Hong Kong indicators →</span></button>
+      </div>
+    </div></section>
+
+
+    <section class="section container explorer-section" id="explorer" tabindex="-1" aria-labelledby="explorer-title">
+      <div class="ex-hero">
+        <div><span class="ex-eyebrow">03 / GLOBAL MARKET EXPLORER</span><h2 id="explorer-title">Where is growth<br>picking up?</h2></div>
+        <p>Filter 25 economies and compare growth history, investment and employment by reporting year.</p>
+      </div>
+      <div class="ex-statline" role="group" aria-label="Data coverage">
+        <div class="ex-stat"><span>GDP coverage</span><strong id="ex-coverage">—</strong></div>
+        <div class="ex-stat"><span>Latest GDP year</span><strong id="ex-latest-year">—</strong></div>
+        <div class="ex-stat"><span>Snapshot date</span><strong id="ex-captured">—</strong></div>
+      </div>
+      <div class="ex-grid">
+        <div class="ex-panel">
+          <div class="ex-pane-head"><h3>Rankings</h3><p id="ex-rank-sub">Switch indicators or regions. Compare the reporting years first.</p></div>
+          <div class="ex-controls">
+            <label class="sr-only" for="ex-metric">Metric</label>
+            <select id="ex-metric">
+              <option value="gdp">GDP growth</option><option value="inflation">Consumer inflation</option><option value="unemployment">Unemployment</option><option value="fdi">FDI / GDP</option><option value="income">GDP per capita (USD)</option>
+            </select>
+            <label class="sr-only" for="ex-region">Region</label>
+            <select id="ex-region"><option value="ALL">All regions</option></select>
+            <button type="button" id="ex-sort">High to low ↓</button>
+          </div>
+          <div class="ex-ranking-head" aria-hidden="true"><span>Rank</span><span>Economy</span><span>Relative size</span><span>Value</span><span>Year</span></div>
+          <div id="ex-ranking" class="ex-ranking" role="group" aria-label="Markets ranked by indicator"></div>
+          <div class="ex-pane-foot"><span>Based on observed values only.</span><button type="button" id="ex-more">View all 25</button></div>
+        </div>
+        <div class="ex-panel">
+          <div class="ex-pane-head"><h3>GDP growth history</h3><p>Annual real GDP growth over roughly ten years. Compare up to five markets.</p></div>
+          <div class="ex-legend-wrap">
+            <div class="ex-legend" id="ex-legend" role="group" aria-label="Compared economies"></div>
+            <label class="sr-only" for="ex-add-economy">Add economy</label><select id="ex-add-economy" aria-label="Add an economy"><option value="">Add economy</option></select>
+          </div>
+          <div id="market-gap" aria-live="polite"></div>
+          <div class="ex-trend-area" id="ex-trend" aria-live="polite"><div class="ex-chart-empty">Loading annual figures…</div></div>
+          <div class="ex-note" id="ex-trend-period">Historical observations use World Bank reporting years.</div>
+          <details class="ex-values" id="ex-values" hidden>
+           <summary>View annual figures</summary>
+           <div class="ex-value-scroll" role="region" aria-label="Annual GDP growth rates" tabindex="0"></div>
+          </details>
+        </div>
+      </div>
+      <div class="ex-market" role="group" aria-label="Research question for the selected market">
+        <div>
+          <div class="ex-market-kicker">SELECTED ECONOMY / RESEARCH BRIEF</div>
+          <h3 id="ex-market-name">United States</h3><small id="ex-market-english">United States</small>
+          <div class="ex-market-data">
+            <div><span>GDP growth</span><strong id="ex-market-gdp">—</strong><small id="ex-market-year">Waiting for data</small></div>
+            <div><span>FDI / GDP</span><strong id="ex-market-fdi">—</strong></div>
+            <div><span>GDP per capita</span><strong id="ex-market-income">—</strong></div>
+          </div>
+        </div>
+        <div class="ex-market-answer"><span>Research question</span><p id="ex-market-question">Which AI outcomes will customers pay for?</p><a id="ex-market-source" href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">View original data ↗</a></div>
+      </div>
+      <div class="ex-tools"><p id="ex-quality-note">Check source data before judging trends. These prompts are research questions, not investment findings.</p><button type="button" id="market-ask" data-ask>Plan interviews with Andy ↗</button><div class="ex-action-buttons"><button type="button" id="ex-share">Copy market link ↗</button><button type="button" id="ex-download">↓ Download CSV for 25 economies</button></div></div>
+    </section>
+
+    <section class="section container" id="dashboard">
+      <div class="section-heading"><div><div class="section-index">04 / ECONOMIC INDICATORS</div><h2>Compare indicators<br>across markets.</h2></div><p>Reporting years differ. Annual figures do not measure current conditions.</p></div>
+      <div class="comparison"><div class="comparison-top"><div><h3>Selected markets</h3><p>Growth, inflation, unemployment and GDP per person</p></div><span>WORLD BANK · LATEST AVAILABLE YEAR</span></div><div class="table-scroll"><table><thead><tr><th>Economy</th><th>GDP growth</th><th>Inflation</th><th>Unemployment</th><th>GDP per capita</th><th>GDP year</th></tr></thead><tbody id="compare-body"><tr><td colspan="6" class="empty-cell">Loading public data…</td></tr></tbody></table></div><div class="comparison-bottom"><span>— indicates missing data</span><span>Select a row to return to the globe</span></div></div>
+    </section>
+
+    <section class="section section-night" id="signals"><div class="container">
+      <div class="section-heading light-heading"><div><div class="section-index">05 / AI & STARTUP SIGNALS</div><h2>Research, code<br><span>and new products.</span></h2></div><p>Follow research, open source and product launches through their original sources.</p></div>
+      <div class="signal-stats"><div><span>AI keyword matches</span><strong id="openalex-count">—</strong><small id="openalex-period">OpenAlex · Last calendar month</small></div><div><span>New AI agent repositories</span><strong id="github-count">—</strong><small>GitHub · 30 days before collection</small></div><div><span>Product launches</span><strong id="hn-count">—</strong><small>Hacker News · Snapshot</small></div></div>
+      <div class="signal-board"><div class="signal-column"><div class="signal-column-head"><span><i class="blue-dot"></i> OPEN SOURCE</span><h3>Open-source AI</h3><p>Public GitHub repositories in the snapshot.</p></div><div id="github-feed" class="feed-items"><div class="feed-empty">Loading open source projects…</div></div><a href="https://github.com/topics/ai-agents" target="_blank" rel="noopener noreferrer" class="signal-source">Explore GitHub ↗</a></div><div class="signal-column"><div class="signal-column-head"><span><i class="purple-dot"></i> BUILD IN PUBLIC</span><h3>New products</h3><p>What makers are building on Show HN.</p></div><div id="hn-feed" class="feed-items"><div class="feed-empty">Loading launches…</div></div><a href="https://news.ycombinator.com/show" target="_blank" rel="noopener noreferrer" class="signal-source">Open Hacker News ↗</a></div></div>
+      <div class="signal-disclaimer">Papers, stars and launches measure different activities. None establish funding, revenue or breakthroughs.</div>
+    </div></section>
+
+    <section class="section container method-section" id="how"><div class="section-heading"><div><div class="section-index">06 / HOW WE THINK</div><h2>Three questions<br>to ask next.</h2></div><p>An open research checklist for founders.</p></div>
+      <div class="method-grid"><article><span class="method-number">01</span><h3>Where is demand growing?</h3><p>Use growth, prices, investment and jobs as starting points before investigating an industry.</p><span>ECONOMY</span></article><article><span class="method-number">02</span><h3>Which skills are losing value?</h3><p>Look for automation and new needs in AI research, open source and product launches.</p><span>TECHNOLOGY</span></article><article><span class="method-number">03</span><h3>Who will keep paying?</h3><p>Test assumptions with real buyers, budgets, purchase decisions and delivery costs.</p><span>BUSINESS</span></article></div>
+    </section>
+    <section class="closing"><div class="container closing-inner"><span class="section-index">KEEP EXPLORING</span><h2>Explore another market.</h2><p>Growth and innovation happen in different places.<br>Return to the globe and investigate your next question.</p><div><a class="btn btn-primary" href="#globe-section">Explore the globe ↗</a><a class="btn btn-outline" href="https://github.com/AIPMAndy/global-opportunity-radar" target="_blank" rel="noopener noreferrer">Contribute on GitHub ↗</a></div></div></section>
+  <article id="field-note" aria-labelledby="field-question">
+<h2 id="field-question">How do I compare GDP growth across five markets?</h2>
+<p>Use the latest year shared by all five. In the 2026-12-10 reference snapshot, Vietnam grew 7.04% and Hong Kong SAR, China grew 2.63% in 2024. The spread was 4.41 percentage points.</p>
+<details><summary>Steps and limits</summary><p>Open the reference snapshot for the US, Vietnam, China, Hong Kong SAR and the UAE. In the archived history, subtract the lowest growth rate from the highest for the same year, then round to two decimals.</p><p>Fewer than two markets or no common reporting year. Choose economies with overlapping years. Keep missing values separate from zero.</p><p>Check World Bank series NY.GDP.MKTP.KD.ZG and the snapshot date. Live values can change. This historical spread does not predict returns.</p></details>
+<div class="note-links"><a href="?snapshot=2026-12-10&amp;compare=USA,VNM,CHN,HKG,ARE&amp;metric=gdp#explorer">Compare the archived values</a> <a href="../data/reference.json">Frozen reference data</a> <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG">World Bank</a> <a href="../agent.json">Task example (JSON)</a> <a href="../llms.txt">AI guide</a> <a class="note-language" href="../" hreflang="zh-CN" lang="zh-CN" translate="no">中文</a></div>
+</article>
+</main>
+  <footer><div class="container footer-inner"><div><span class="footer-brand">◉ GlobalRadar</span><p>Created by Andy · Open market research</p></div><div class="radar-contact" id="brand-contact"><div><span>WeChat</span> <strong id="wechat-id">AIPMAndy</strong> <button id="copy-wechat">Copy WeChat ID</button></div><span id="wechat-status" role="status"></span><a href="https://x.com/AIPMAndy">X @AIPMAndy ↗</a>　<a href="https://metaver.vip/">Andy’s website ↗</a>　<a href="https://www.a6no1.cn/">Company website ↗</a></div><div class="footer-right"><a href="https://github.com/AIPMAndy/global-opportunity-radar" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank</a><a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a><span>© 2026 Global Opportunity Radar</span></div></div></footer>
+</body>
+</html>

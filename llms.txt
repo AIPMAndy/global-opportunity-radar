@@ -1,17 +1,26 @@
 # 全球机会雷达 · Global Opportunity Radar
 
+## Reproduce one task / 复核一个示例
+
+[English](https://aipmandy.github.io/global-opportunity-radar/en/) · [中文](https://aipmandy.github.io/global-opportunity-radar/) · [agent.json](https://aipmandy.github.io/global-opportunity-radar/agent.json)
+
+- [How do I compare GDP growth across five markets?](https://aipmandy.github.io/global-opportunity-radar/en/?snapshot=2026-12-10&compare=USA,VNM,CHN,HKG,ARE&metric=gdp#explorer) Use the latest year shared by all five. In the 2026-12-10 reference snapshot, Vietnam grew 7.04% and Hong Kong SAR, China grew 2.63% in 2024. The spread was 4.41 percentage points. Open the reference snapshot for the US, Vietnam, China, Hong Kong SAR and the UAE. In the archived history, subtract the lowest growth rate from the highest for the same year, then round to two decimals.
+- [怎样比较五个市场的 GDP 增速差？](https://aipmandy.github.io/global-opportunity-radar/?snapshot=2026-12-10&compare=USA,VNM,CHN,HKG,ARE&metric=gdp#explorer) 取五地都有记录的最近同一年。2026-12-10 的参考快照中，2024 年越南增长 7.04%，中国香港增长 2.63%，两者相差 4.41 个百分点。 打开参考快照，对比美国、越南、中国、中国香港和阿联酋。在参考文件的 history 中，用同年最高值减最低值，最后保留两位小数。
+- [Frozen reference data](https://aipmandy.github.io/global-opportunity-radar/data/reference.json) · Check World Bank series NY.GDP.MKTP.KD.ZG and the snapshot date. Live values can change. This historical spread does not predict returns.
+- Read-only example. No login or remote API required. Read the static example without JavaScript, or use a fresh browser for the interactive steps. The tool may remember settings locally.
+
 > 🌍 全球机会雷达：用可交互的地球持续观察全球经济、AI 技术与创业信号。25 个经济体、历史趋势与对比分析，开放数据自动更新，适合创业者、AI 产品经理与独立开发者做市场对比。
 
 - 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
 - 开源仓库：https://github.com/AIPMAndy/global-opportunity-radar
 - 在线地址：https://aipmandy.github.io/global-opportunity-radar/
 - 许可：MIT
-- 语言：中文（zh-CN）
-- 最近更新：2026-11-03
+- 语言：中文、英文
+- 原始资料日期：2026-11-03
 
 ## 这是什么
 
-在线打开网站https://aipmandy.github.io/global-opportunity-radar/ · 查看部署状态https://github.com/AIPMAndy/global-opportunity-radar/actions · 五分钟上手docs/QUICKSTART.md · 数据方法docs/DATASOURCES.md · 保姆级部署docs/DEPLOY.md
+[数据来源](https://github.com/AIPMAndy/global-opportunity-radar/blob/main/docs/DATA_SOURCES.md) · [快速上手](https://github.com/AIPMAndy/global-opportunity-radar/blob/main/docs/QUICKSTART.md) · [部署](https://github.com/AIPMAndy/global-opportunity-radar/blob/main/docs/DEPLOY.md)
 由 AI 酋长 Andyhttps://github.com/AIPMAndy 发起的免费开源研究项目。适合创业者、AI 产品经理、独立开发者和想对比不同市场的人。
 
 ## 主要页面
@@ -33,10 +42,10 @@
 ## 关键事实
 
 - 名称：全球机会雷达 · Global Opportunity Radar
-- 类型：中文开源项目
+- 类型：开源网页工具
 - 许可：MIT
-- 语言：中文
-- 最近更新：2026-11-03
+- 语言：中文、英文
+- 原始资料日期：2026-11-03
 - 仓库：https://github.com/AIPMAndy/global-opportunity-radar
 
 ## 相关链接

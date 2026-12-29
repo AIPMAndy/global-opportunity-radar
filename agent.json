@@ -1,0 +1,64 @@
+{
+  "product": "global-opportunity-radar",
+  "format": "Read-only task example. This file is static JSON. No upload or API endpoint.",
+  "pages": {
+    "zh": "https://aipmandy.github.io/global-opportunity-radar/",
+    "en": "https://aipmandy.github.io/global-opportunity-radar/en/"
+  },
+  "task": {
+    "zh": "https://aipmandy.github.io/global-opportunity-radar/?snapshot=2026-12-10&compare=USA,VNM,CHN,HKG,ARE&metric=gdp#explorer",
+    "en": "https://aipmandy.github.io/global-opportunity-radar/en/?snapshot=2026-12-10&compare=USA,VNM,CHN,HKG,ARE&metric=gdp#explorer"
+  },
+  "loginRequired": false,
+  "execution": {
+    "mode": "Read the public source and reproduce the example locally. For the interactive path use JavaScript in a fresh browser profile.",
+    "action": "compare",
+    "checkSelector": "#market-gap",
+    "boundary": "Do not save, submit, import, contact anyone or use private data. The UI may remember preferences or inputs on this device."
+  },
+  "inputs": {
+    "compare": [
+      "USA",
+      "VNM",
+      "CHN",
+      "HKG",
+      "ARE"
+    ],
+    "metric": "gdp",
+    "indicator": "NY.GDP.MKTP.KD.ZG",
+    "archive": "2026-12-10"
+  },
+  "expected": {
+    "year": 2024,
+    "high": "VNM",
+    "low": "HKG",
+    "spreadPercentagePoints": 4.41
+  },
+  "sources": [
+    "https://aipmandy.github.io/global-opportunity-radar/data/reference.json",
+    "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+  ],
+  "instructions": {
+    "zh": {
+      "question": "怎样比较五个市场的 GDP 增速差？",
+      "answer": "取五地都有记录的最近同一年。2026-12-10 的参考快照中，2024 年越南增长 7.04%，中国香港增长 2.63%，两者相差 4.41 个百分点。",
+      "steps": "打开参考快照，对比美国、越南、中国、中国香港和阿联酋。在参考文件的 history 中，用同年最高值减最低值，最后保留两位小数。",
+      "error": "少于两个市场或没有共同年份。",
+      "recovery": "重新选择有重叠年份的市场。缺失数据不能当作 0。",
+      "next": "核对世界银行指标 NY.GDP.MKTP.KD.ZG 和快照日期。在线数据会更新，历史差值不能预测投资回报。",
+      "sourceLabel": "固定参考快照",
+      "actionLabel": "查看五地历史对比"
+    },
+    "en": {
+      "question": "How do I compare GDP growth across five markets?",
+      "answer": "Use the latest year shared by all five. In the 2026-12-10 reference snapshot, Vietnam grew 7.04% and Hong Kong SAR, China grew 2.63% in 2024. The spread was 4.41 percentage points.",
+      "steps": "Open the reference snapshot for the US, Vietnam, China, Hong Kong SAR and the UAE. In the archived history, subtract the lowest growth rate from the highest for the same year, then round to two decimals.",
+      "error": "Fewer than two markets or no common reporting year.",
+      "recovery": "Choose economies with overlapping years. Keep missing values separate from zero.",
+      "next": "Check World Bank series NY.GDP.MKTP.KD.ZG and the snapshot date. Live values can change. This historical spread does not predict returns.",
+      "sourceLabel": "Frozen reference data",
+      "actionLabel": "Compare the archived values"
+    }
+  },
+  "guide": "https://aipmandy.github.io/global-opportunity-radar/llms.txt"
+}

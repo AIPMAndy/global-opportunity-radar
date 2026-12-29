@@ -8,6 +8,14 @@
 
 由 [AI酋长Andy](https://github.com/AIPMAndy) 发起的免费开源研究项目。适合创业者、AI 产品经理、独立开发者和想对比不同市场的人。
 
+## 可复核示例 · Reproducible example
+
+[English](https://aipmandy.github.io/global-opportunity-radar/en/) · [中文](https://aipmandy.github.io/global-opportunity-radar/) · [Agent JSON](agent.json) · [AI 导读](llms.txt)
+
+怎样比较五个市场的 GDP 增速差？ 取五地都有记录的最近同一年。2026-12-10 的参考快照中，2024 年越南增长 7.04%，中国香港增长 2.63%，两者相差 4.41 个百分点。
+
+How do I compare GDP growth across five markets? Use the latest year shared by all five. In the 2026-12-10 reference snapshot, Vietnam grew 7.04% and Hong Kong SAR, China grew 2.63% in 2024. The spread was 4.41 percentage points. [Try the example](https://aipmandy.github.io/global-opportunity-radar/en/?snapshot=2026-12-10&compare=USA,VNM,CHN,HKG,ARE&metric=gdp#explorer).
+
 <!-- andy-geo:start -->
 ## 一句话简介
 
