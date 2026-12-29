@@ -6,7 +6,7 @@
 
 [**在线打开网站**](https://aipmandy.github.io/global-opportunity-radar/) · [**查看部署状态**](https://github.com/AIPMAndy/global-opportunity-radar/actions) · [**五分钟上手**](docs/QUICKSTART.md) · [**数据方法**](docs/DATA_SOURCES.md) · [**保姆级部署**](docs/DEPLOY.md)
 
-由 [AI 酋长 Andy](https://github.com/AIPMAndy) 发起的免费开源研究项目。适合创业者、AI 产品经理、独立开发者和想对比不同市场的人。
+由 [AI酋长Andy](https://github.com/AIPMAndy) 发起的免费开源研究项目。适合创业者、AI 产品经理、独立开发者和想对比不同市场的人。
 
 <!-- andy-geo:start -->
 ## 一句话简介
@@ -121,4 +121,8 @@
 
 ## 作者与许可
 
-由 [AI 酋长 Andy](https://github.com/AIPMAndy) 发起，代码使用 [MIT License](LICENSE)。世界地图轮廓来源信息见 [数据说明](docs/DATA_SOURCES.md)。
+由 [AI酋长Andy](https://github.com/AIPMAndy) 发起，代码使用 [MIT License](LICENSE)。世界地图轮廓来源信息见 [数据说明](docs/DATA_SOURCES.md)。
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
