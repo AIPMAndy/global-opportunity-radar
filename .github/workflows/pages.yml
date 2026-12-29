@@ -50,7 +50,8 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html styles.css app.js explorer.css explorer.js favicon.svg _site/
-          cp data/world.json data/snapshot.json _site/data/
+          cp data/world.json data/snapshot.json data/reference.json _site/data/
+          cp -R en agent.json _site/
           if test -s data/last-success.json; then cp data/last-success.json _site/data/snapshot.json; fi
           touch _site/.nojekyll
           echo 'Static site staged; deployment does not depend on third-party API availability.'
